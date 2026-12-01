@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { addProjections, buildActivePlayers, gameStates, gameRemaining, fractionRemaining, liveProjection, hasRosters, buildScoreboard, fetchLeague, leagueUrl, EspnError, normalizeEspnS2, normalizeSwid } from "../lib/espn.js";
+import { addFestTotals, addProjections, buildActivePlayers, gameStates, gameRemaining, fractionRemaining, liveProjection, hasRosters, buildScoreboard, fetchLeague, leagueUrl, EspnError, normalizeEspnS2, normalizeSwid } from "../lib/espn.js";
 
 const sample = JSON.parse(readFileSync(new URL("./fixtures/sample-league.json", import.meta.url)));
 const sampleNfl = JSON.parse(readFileSync(new URL("./fixtures/sample-nfl.json", import.meta.url)));
@@ -15,7 +15,16 @@ test("league records replace ESPN records and set standings by list order", () =
       { id: 3, name: "emeka edge-buka", playoffSeed: 1, record: { overall: { wins: 10, losses: 1 } } },
     ],
   };
-  const sb = buildScoreboard(raw);
+  // A fixed list, so updating lib/records.js each week doesn't affect this test.
+  const records = [
+    ["Cook'n Lamb", "9-2"],
+    ["Team B", "8-3"],
+    ["Team C", "7-4"],
+    ["Team D", "6-5"],
+    ["Team E", "6-5"],
+    ["Emeka Edge-buka", "5-5-1"],
+  ];
+  const sb = buildScoreboard(raw, records);
   const [a, b, c] = sb.teams;
   assert.deepEqual([a.wins, a.losses, a.ties, a.standing], [9, 2, 0, 1]);
   assert.deepEqual([b.wins, b.losses, b.standing], [4, 7, 7]); // unlisted keeps ESPN values
@@ -211,4 +220,34 @@ test("live projection", () => {
   assert.equal(liveProjection(20, 10, 0), 20); // game effectively over
   assert.equal(liveProjection(3, 12, null), 12); // no clock data → pregame
   assert.equal(liveProjection(3, null, 0.5), null);
+});
+
+test("fest totals add finished weeks' finals to the current week", () => {
+  const side = (teamId, totalPoints, extra = {}) => ({ teamId, totalPoints, ...extra });
+  const schedule = [
+    { matchupPeriodId: 11, home: side(1, 500), away: side(2, 500) }, // before the fest: ignored
+    { matchupPeriodId: 12, home: side(1, 100.5), away: side(2, 90) },
+    { matchupPeriodId: 13, home: side(1, 0), away: side(2, 0) },
+  ];
+  const teams = () => [
+    { id: 1, points: 40.25, projected: 110 },
+    { id: 2, points: 0, projected: 95.5 },
+  ];
+  // Week 13 in progress: week 12 final + week 13 live / projected.
+  const wk13 = addFestTotals(teams(), schedule, 13);
+  assert.deepEqual(wk13.map((t) => [t.totalPoints, t.totalProjected]), [[140.75, 210.5], [90, 185.5]]);
+  // Week 12 in progress: just week 12's own values.
+  const wk12 = addFestTotals(teams(), schedule, 12);
+  assert.deepEqual(wk12.map((t) => [t.totalPoints, t.totalProjected]), [[40.25, 110], [0, 95.5]]);
+  // Before the fest: nothing to total.
+  const wk11 = addFestTotals(teams(), schedule, 11);
+  assert.deepEqual(wk11.map((t) => [t.totalPoints, t.totalProjected]), [[null, null], [null, null]]);
+  // After the fest (week 15): all three finals, no live week.
+  const done = [
+    ...schedule.slice(0, 2),
+    { matchupPeriodId: 13, home: side(1, 120), away: side(2, 80) },
+    { matchupPeriodId: 14, home: side(1, 99), away: side(2, 101) },
+  ];
+  const wk15 = addFestTotals(teams(), done, 15);
+  assert.deepEqual(wk15.map((t) => [t.totalPoints, t.totalProjected]), [[319.5, 319.5], [271, 271]]);
 });

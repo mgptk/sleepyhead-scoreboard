@@ -135,9 +135,9 @@ button { font: inherit; color: inherit; }
 }
 .segmented {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, auto);
   gap: 2px;
-  flex: 0 1 220px;
+  flex: 0 1 auto;
   margin: 0;
   padding: 2px;
   border-radius: 9px;
@@ -145,6 +145,8 @@ button { font: inherit; color: inherit; }
 }
 .segmented button {
   height: 28px;
+  padding: 0 10px;
+  white-space: nowrap;
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -160,6 +162,12 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
+.lbl-abbr { display: none; }
+/* Abbreviate only where the full labels don't fit next to Active Players. */
+@media (max-width: 359px) {
+  .lbl-full { display: none; }
+  .lbl-abbr { display: inline; }
+}
 .segmented.dimmed button[aria-pressed="true"] {
   background: transparent;
   box-shadow: none;
@@ -261,8 +269,6 @@ button { font: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 .rows .row:last-child { border-bottom: 0; }
-/* Playoff cutoff: below the 6th row, whatever the sort. */
-.board:not(.players) .rows .row:nth-child(6) { border-bottom: 2px solid var(--cutoff); }
 
 /* Active players table: fixed-height rows that scroll when there are many. */
 .board.players .row { grid-template-columns: var(--pcols); }
