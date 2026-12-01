@@ -6,7 +6,20 @@
     "currentMatchupPeriod": 13
   },
   "settings": {
-    "name": "Sample League"
+    "name": "Sample League",
+    "rosterSettings": {
+      "lineupSlotCounts": {
+        "0": 1,
+        "2": 2,
+        "4": 2,
+        "6": 1,
+        "16": 1,
+        "17": 1,
+        "20": 7,
+        "21": 1,
+        "23": 1
+      }
+    }
   },
   "teams": [
     {
@@ -213,6 +226,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -245,6 +265,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -277,6 +306,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -309,6 +347,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -341,6 +389,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -373,6 +431,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -405,6 +472,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -437,6 +514,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -469,6 +552,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -501,6 +590,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -533,6 +631,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -575,6 +683,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -607,6 +722,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -639,6 +763,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -671,6 +804,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -703,6 +846,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -735,6 +888,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -767,6 +929,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -799,6 +971,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -831,6 +1009,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -863,6 +1047,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -895,6 +1088,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -940,6 +1143,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -972,6 +1182,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1004,6 +1223,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1036,6 +1264,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1068,6 +1306,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1100,6 +1348,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1132,6 +1389,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1164,6 +1431,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1196,6 +1469,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1228,6 +1507,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1260,6 +1548,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1302,6 +1600,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1334,6 +1639,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1366,6 +1680,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1398,6 +1721,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1430,6 +1763,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1462,6 +1805,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1494,6 +1846,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1526,6 +1888,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1558,6 +1926,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1590,6 +1964,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1622,6 +2005,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1667,6 +2060,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1699,6 +2099,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1731,6 +2140,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1763,6 +2181,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1795,6 +2223,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1827,6 +2265,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1859,6 +2306,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1891,6 +2348,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1923,6 +2386,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1955,6 +2424,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -1987,6 +2465,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2029,6 +2517,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2061,6 +2556,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2093,6 +2597,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2125,6 +2638,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2157,6 +2680,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2189,6 +2722,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2221,6 +2763,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2253,6 +2805,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2285,6 +2843,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2317,6 +2881,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2349,6 +2922,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2394,6 +2977,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2426,6 +3016,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2458,6 +3057,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2490,6 +3098,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2522,6 +3140,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2554,6 +3182,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2586,6 +3223,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2618,6 +3265,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2650,6 +3303,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2682,6 +3341,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2714,6 +3382,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2756,6 +3434,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2788,6 +3473,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2820,6 +3514,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2852,6 +3555,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2884,6 +3597,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2916,6 +3639,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2948,6 +3680,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -2980,6 +3722,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3012,6 +3760,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3044,6 +3798,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3076,6 +3839,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3121,6 +3894,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3153,6 +3933,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3185,6 +3974,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3217,6 +4015,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3249,6 +4057,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3281,6 +4099,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3313,6 +4140,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3345,6 +4182,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3377,6 +4220,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3409,6 +4258,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3441,6 +4299,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3483,6 +4351,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3515,6 +4390,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3547,6 +4431,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3579,6 +4472,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3611,6 +4514,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3643,6 +4556,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3675,6 +4597,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3707,6 +4639,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3739,6 +4677,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3771,6 +4715,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3803,6 +4756,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3848,6 +4811,13 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3880,6 +4850,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3912,6 +4891,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3944,6 +4932,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -3976,6 +4974,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -4008,6 +5016,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    6,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -4040,6 +5057,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -4072,6 +5099,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
                   ]
                 }
               }
@@ -4104,6 +5137,12 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
                   ]
                 }
               }
@@ -4136,6 +5175,15 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }
@@ -4168,6 +5216,16 @@
                       "scoringPeriodId": 12,
                       "appliedTotal": 99
                     }
+                  ],
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    4,
+                    3,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
                   ]
                 }
               }

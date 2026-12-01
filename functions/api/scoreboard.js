@@ -14,17 +14,13 @@
 
 import {
   fetchLeague,
-  buildScoreboard,
   EspnError,
   ROSTER_VIEWS,
   fetchNflGames,
-  gameStates,
-  gameRemaining,
   hasRosters,
-  buildActivePlayers,
   currentWeekOf,
   futureFestWeeks,
-  weekProjections,
+  assembleScoreboard,
 } from "../../lib/espn.js";
 
 const LIVE_CACHE_SECONDS = 4;
@@ -37,21 +33,22 @@ const DEFAULT_SEASON = "2026";
 let memo = null; // { key, expires, body, ttl }
 let inflight = null; // { key, promise }
 
-// Projections for future fest weeks change slowly, so they're kept longer.
+// Rosters for future fest weeks (for their projections) change slowly, so
+// they're kept longer than the live data.
 const FUTURE_CACHE_SECONDS = 600;
-let futureMemo = null; // { key, expires, value: Map(week → Map(teamId → points)) }
+let futureMemo = null; // { key, expires, value: Map(week → mRoster response) }
 
-async function loadFutureProjections(creds, week) {
+async function loadFutureRosters(creds, week) {
   const weeks = futureFestWeeks(week);
   const key = `${creds.leagueId}:${creds.season}:${week}`;
   if (!weeks.length) return new Map();
   if (futureMemo && futureMemo.key === key && futureMemo.expires > Date.now()) return futureMemo.value;
   const results = await Promise.allSettled(
-    weeks.map((w) => fetchLeague({ ...creds, views: ["mRoster"], scoringPeriodId: w }).then((r) => weekProjections(r, w)))
+    weeks.map((w) => fetchLeague({ ...creds, views: ["mRoster"], scoringPeriodId: w }))
   );
   const value = new Map();
-  results.forEach((r, i) => { if (r.status === "fulfilled" && r.value.size) value.set(weeks[i], r.value); });
-  // Only keep a complete set for the full time; retry sooner if something was missing.
+  results.forEach((r, i) => { if (r.status === "fulfilled") value.set(weeks[i], r.value); });
+  // Only keep a complete set for the full time; retry sooner if something failed.
   const complete = value.size === weeks.length;
   futureMemo = { key, expires: Date.now() + (complete ? FUTURE_CACHE_SECONDS : 60) * 1000, value };
   return value;
@@ -75,34 +72,19 @@ async function load(env) {
     swid: env.ESPN_SWID,
   };
   const raw = await fetchLeague(creds);
-  const future = await loadFutureProjections(creds, currentWeekOf(raw)).catch(() => new Map());
-  const data = buildScoreboard(raw, undefined, future);
+  const week = currentWeekOf(raw);
 
-  // Active players. A failure here never breaks the scoreboard itself.
-  try {
-    const week = data.week;
-    const scoringPeriodId = raw.scoringPeriodId;
-    const [rosterRaw, nflRaw] = await Promise.all([
-      hasRosters(raw, week)
-        ? raw
-        : fetchLeague({ ...creds, views: ROSTER_VIEWS, scoringPeriodId, matchupPeriodId: week }),
-      fetchNflGames(),
-    ]);
-    const states = gameStates(nflRaw);
-    data.gameActive = [...states.values()].includes("in");
-    data.activePlayers = buildActivePlayers(
-      rosterRaw,
-      data.teams,
-      states,
-      rosterRaw.scoringPeriodId ?? scoringPeriodId,
-      week,
-      gameRemaining(nflRaw)
-    );
-  } catch {
-    data.activePlayers = null;
-    data.gameActive = null;
-    data.playersError = "Live player data is unavailable right now. Try refreshing in a moment.";
-  }
+  // Everything beyond the main league data is optional: a failure here never
+  // breaks the scoreboard itself.
+  const [rosterRaw, nflRaw, futureRosters] = await Promise.all([
+    hasRosters(raw, week)
+      ? raw
+      : fetchLeague({ ...creds, views: ROSTER_VIEWS, scoringPeriodId: raw.scoringPeriodId, matchupPeriodId: week }).catch(() => null),
+    fetchNflGames().catch(() => null),
+    loadFutureRosters(creds, week).catch(() => new Map()),
+  ]);
+
+  const data = assembleScoreboard({ raw, rosterRaw, nflRaw, futureRosters });
   data.fetchedAt = new Date().toISOString();
   return { body: JSON.stringify(data), ttl: data.gameActive ? LIVE_CACHE_SECONDS : IDLE_CACHE_SECONDS };
 }

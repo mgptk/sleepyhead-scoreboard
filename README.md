@@ -84,7 +84,7 @@ with views `mTeam`, `mMatchupScore`, `mScoreboard`, `mSettings`, `mStatus`:
 | Column | ESPN field |
 |---|---|
 | Team | `teams[].name` (or `location` + `nickname`), `logo` |
-| Standing | `teams[].playoffSeed` |
+| POFF % | Monte Carlo playoff odds (`public/playoff.js`), from records in `lib/records.js`, this week's live lineups and next weeks' projections; spreads by position in `POSITION_SPREAD` (`lib/espn.js`) |
 | Record | `teams[].record.overall` (sorted by win %) |
 | Points | the team's own side of this week's `schedule[]` entry: `totalPointsLive` |
 | Proj | same entry: `totalProjectedPointsLive` |
