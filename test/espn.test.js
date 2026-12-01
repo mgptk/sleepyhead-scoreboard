@@ -15,7 +15,16 @@ test("league records replace ESPN records and set standings by list order", () =
       { id: 3, name: "emeka edge-buka", playoffSeed: 1, record: { overall: { wins: 10, losses: 1 } } },
     ],
   };
-  const sb = buildScoreboard(raw);
+  // A fixed list, so updating lib/records.js each week doesn't affect this test.
+  const records = [
+    ["Cook'n Lamb", "9-2"],
+    ["Team B", "8-3"],
+    ["Team C", "7-4"],
+    ["Team D", "6-5"],
+    ["Team E", "6-5"],
+    ["Emeka Edge-buka", "5-5-1"],
+  ];
+  const sb = buildScoreboard(raw, records);
   const [a, b, c] = sb.teams;
   assert.deepEqual([a.wins, a.losses, a.ties, a.standing], [9, 2, 0, 1]);
   assert.deepEqual([b.wins, b.losses, b.standing], [4, 7, 7]); // unlisted keeps ESPN values
