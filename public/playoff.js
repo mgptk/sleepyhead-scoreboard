@@ -2,7 +2,8 @@
 //
 // Input (built by buildPlayoffInputs in lib/espn.js):
 //   { spots, teams: [{ id, wins, losses, ties, fest, seed }],
-//     weeks: [{ week, fest, teams: [{ id, mean, sd }] }] }
+//     weeks: [{ week, fest, decided, teams: [{ id, mean, sd }] }] }
+//   (decided: the week is finished; its means are final scores, sd 0)
 //
 // Each iteration plays out every remaining week: each team's score is drawn
 // from a normal distribution (mean, sd), floored at 0. Teams are ranked by
@@ -128,8 +129,8 @@ export function simulatePlayoffs(input, { iterations = 10000, seed = 20261 } = {
 
 // ---- Clinched / eliminated --------------------------------------------------
 //
-// Exact check over every possible outcome of the open weeks (weeks with any
-// spread left). Weeks with no spread are already decided and are applied as is.
+// Exact check over every possible outcome of the open weeks: every week not
+// marked `decided` (finished). Decided weeks are applied as they ended.
 // - Clinched: even losing every open week with the lowest score, while the
 //   other teams get the results that hurt most, the team finishes in the top
 //   `spots`.
@@ -150,7 +151,7 @@ export function clinchStatus(input, { maxOpenWeeks = 3, only = null } = {}) {
   const spots = input.spots;
   const status = new Map(teams.map((t) => [t.id, null]));
   const index = new Map(teams.map((t, i) => [t.id, i]));
-  const isOpen = (w) => w.teams.some((t) => t.sd > 0);
+  const isOpen = (w) => w.decided !== true;
   const open = input.weeks.filter(isOpen);
   if (open.length > maxOpenWeeks || n < 2) return status;
 
