@@ -5,9 +5,6 @@ const API_URL = "/api/scoreboard";
 const LIVE_REFRESH_MS = 5000;
 const IDLE_REFRESH_MS = 60000;
 
-// Offset from ESPN's week number to the week shown (ESPN week 12 is Week 1).
-const WEEK_OFFSET = 11;
-
 // The title is "Splooge <word>". After every update the word changes to a
 // random one that wasn't among the RECENT_WORDS most recently shown.
 const TITLE_WORDS = ["Week", "Break", "Fest", "Party", "Mania", "Spectacular", "Special", "Classic", "Showdown", "Blast", "Spray", "Splash"];
@@ -279,7 +276,7 @@ function renderHeader() {
   const d = state.data;
   if (!d) return;
   const parts = [];
-  if (d.week != null) parts.push(`Week ${d.week - WEEK_OFFSET}`);
+  if (d.week != null) parts.push(`Week ${d.week}`);
   if (d.fetchedAt) {
     const t = new Date(d.fetchedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     parts.push(`Updated ${t}`);

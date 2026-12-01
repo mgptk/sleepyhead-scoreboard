@@ -269,8 +269,6 @@ button { font: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 .rows .row:last-child { border-bottom: 0; }
-/* Playoff cutoff: below the 6th row, whatever the sort. */
-.board:not(.players) .rows .row:nth-child(6) { border-bottom: 2px solid var(--cutoff); }
 
 /* Active players table: fixed-height rows that scroll when there are many. */
 .board.players .row { grid-template-columns: var(--pcols); }
