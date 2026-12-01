@@ -1,3 +1,5 @@
+import { simulatePlayoffs, formatOdds } from "./playoff.js";
+
 const API_URL = "/api/scoreboard";
 
 // Automatic refresh: every 5 seconds while an NFL game is in progress,
@@ -12,13 +14,15 @@ const RECENT_WORDS = 6;
 const recentWords = ["Week"]; // the page starts on "Splooge Week"
 
 // Default sort direction for each sortable column.
-const DEFAULT_DIR = { standing: "asc", record: "desc", points: "desc", projected: "desc" };
+const DEFAULT_DIR = { playoff: "desc", record: "desc", points: "desc", projected: "desc" };
 
 const state = {
   data: null,
   sortKey: "points",
   sortDir: "desc",
-  mode: "current", // "current", "projected" (Standing and W-L) or "total" (fest points)
+  mode: "current", // "current" (this week's points) or "total" (fest points)
+  odds: null, // { odds: Map(team id → playoff chance), exact }
+  oddsKey: null, // inputs the odds were computed from
   view: "teams", // "teams" (scoreboard) or "players" (active players)
   pSortKey: "points",
   pSortDir: "desc",
@@ -32,14 +36,26 @@ const bannerEl = $("banner");
 const boardEl = $("board");
 const playersBtn = $("players-toggle");
 
-// Standing and record for the selected mode. In projected mode these include
-// this week's projected median result.
 function view(t) {
-  if (state.mode === "projected") {
-    if (t.projStanding == null) return { standing: null, wins: null, losses: null, ties: null, pct: null };
-    return { standing: t.projStanding, wins: t.projWins, losses: t.projLosses, ties: t.projTies, pct: t.projPct };
-  }
   return { standing: t.standing, wins: t.wins, losses: t.losses, ties: t.ties, pct: t.pct };
+}
+
+function playoffChance(t) {
+  return state.odds ? state.odds.odds.get(t.id) ?? null : null;
+}
+
+// Re-runs the playoff simulation only when its inputs changed.
+function updateOdds() {
+  const input = state.data && state.data.playoff;
+  if (!input) {
+    state.odds = null;
+    state.oddsKey = null;
+    return;
+  }
+  const key = JSON.stringify(input);
+  if (key === state.oddsKey) return;
+  state.odds = simulatePlayoffs(input);
+  state.oddsKey = key;
 }
 
 // Points and projection for the selected mode: this week's, or in "total"
@@ -58,7 +74,7 @@ function recordValue(v) {
 
 function sortValue(t, key) {
   if (key === "record") return recordValue(view(t));
-  if (key === "standing") return view(t).standing;
+  if (key === "playoff") return playoffChance(t);
   return scores(t)[key];
 }
 
@@ -126,7 +142,7 @@ function renderRows() {
     team.title = t.name;
     row.append(team);
     const v = view(t);
-    row.append(el("span", "c-std", v.standing == null ? "—" : String(v.standing)));
+    row.append(el("span", "c-std", formatOdds(playoffChance(t), state.odds && state.odds.exact)));
     row.append(el("span", "c-rec", fmtRecord(v)));
     const sc = scores(t);
     row.append(el("span", "c-pts", fmtPoints(sc.points)));
@@ -323,6 +339,7 @@ async function load() {
       throw new Error((body && body.error) || `Could not load scores (${res.status}).`);
     }
     state.data = body;
+    updateOdds();
     showBanner(null);
     renderHeader();
     rollTitleWord();
