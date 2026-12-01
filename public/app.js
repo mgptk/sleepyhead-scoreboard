@@ -1,4 +1,4 @@
-import { simulatePlayoffs, formatOdds } from "./playoff.js";
+import { simulatePlayoffs, clinchStatus, formatOdds } from "./playoff.js";
 
 const API_URL = "/api/scoreboard";
 
@@ -41,7 +41,11 @@ function view(t) {
 }
 
 function playoffChance(t) {
-  return state.odds ? state.odds.odds.get(t.id) ?? null : null;
+  if (!state.odds) return null;
+  const status = state.odds.status.get(t.id);
+  if (status === "clinched") return 1;
+  if (status === "eliminated") return 0;
+  return state.odds.odds.get(t.id) ?? null;
 }
 
 // Re-runs the playoff simulation only when its inputs changed.
@@ -54,7 +58,9 @@ function updateOdds() {
   }
   const key = JSON.stringify(input);
   if (key === state.oddsKey) return;
-  state.odds = simulatePlayoffs(input);
+  const sim = simulatePlayoffs(input);
+  const certain = new Set([...sim.odds].filter(([, p]) => p === 0 || p === 1).map(([id]) => id));
+  state.odds = { ...sim, status: clinchStatus(input, { only: certain }) };
   state.oddsKey = key;
 }
 
@@ -142,7 +148,7 @@ function renderRows() {
     team.title = t.name;
     row.append(team);
     const v = view(t);
-    row.append(el("span", "c-std", formatOdds(playoffChance(t), state.odds && state.odds.exact)));
+    row.append(el("span", "c-std", formatOdds(playoffChance(t), state.odds && state.odds.exact, state.odds && state.odds.status.get(t.id))));
     row.append(el("span", "c-rec", fmtRecord(v)));
     const sc = scores(t);
     row.append(el("span", "c-pts", fmtPoints(sc.points)));

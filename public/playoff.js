@@ -126,9 +126,134 @@ export function simulatePlayoffs(input, { iterations = 10000, seed = 20261 } = {
   return { odds, exact };
 }
 
-// Display text: a simulated 0 or 1 isn't a certainty, so it shows as <1% or
-// >99%; only an exact result (no weeks left) shows 0% or 100%.
-export function formatOdds(p, exact) {
+// ---- Clinched / eliminated --------------------------------------------------
+//
+// Exact check over every possible outcome of the open weeks (weeks with any
+// spread left). Weeks with no spread are already decided and are applied as is.
+// - Clinched: even losing every open week with the lowest score, while the
+//   other teams get the results that hurt most, the team finishes in the top
+//   `spots`.
+// - Eliminated: even winning every open week with the highest score, while the
+//   other teams get the results that help most, it can't finish in the top
+//   `spots`.
+// Ties in record go to fest points. If a fest week is still open, any tie can
+// go either way (scores are open-ended), so it counts against the team when
+// checking "clinched" and for it when checking "eliminated". Otherwise the
+// fixed fest totals, then seed, decide.
+// Returns a Map of team id → "clinched" | "eliminated" | null. With more than
+// maxOpenWeeks open, nothing is checked (null for all). `only` limits the check
+// to some team ids (a clinched team makes the playoffs in every simulated run
+// and an eliminated team in none, so only those need checking).
+export function clinchStatus(input, { maxOpenWeeks = 3, only = null } = {}) {
+  const teams = input.teams;
+  const n = teams.length;
+  const spots = input.spots;
+  const status = new Map(teams.map((t) => [t.id, null]));
+  const index = new Map(teams.map((t, i) => [t.id, i]));
+  const isOpen = (w) => w.teams.some((t) => t.sd > 0);
+  const open = input.weeks.filter(isOpen);
+  if (open.length > maxOpenWeeks || n < 2) return status;
+
+  // Standing points (2 per win, 1 per tie), fest totals and seeds after the
+  // weeks that are already decided.
+  const pts = teams.map((t) => 2 * t.wins + t.ties);
+  const fest = teams.map((t) => t.fest);
+  const seed = teams.map((t) => t.seed);
+  const nW = Math.floor(n / 2);
+  const nT = n % 2;
+  for (const w of input.weeks.filter((x) => !isOpen(x))) {
+    const mean = new Array(n).fill(0);
+    for (const t of w.teams) if (index.has(t.id)) mean[index.get(t.id)] = t.mean;
+    const order = teams.map((_, i) => i).sort((a, b) => mean[b] - mean[a] || seed[a] - seed[b]);
+    order.forEach((i, r) => {
+      if (nT && r === nW) pts[i] += 1;
+      else if (r < nW) pts[i] += 2;
+      if (w.fest) fest[i] += mean[i];
+    });
+  }
+  const k = open.length;
+  const openFest = open.some((w) => w.fest);
+  const fixedAhead = (i, x) => fest[i] > fest[x] || (fest[i] === fest[x] && seed[i] < seed[x]);
+
+  // Over all ways to hand out the open weeks' results to `others` (each week:
+  // w wins and t ties left, the rest losses), the most (best = max) or fewest
+  // (best = min) of them finishing ahead of a team with `target` points.
+  function search(others, target, w0, t0, best) {
+    const memo = new Map();
+    const options = [];
+    (function build(prefix) {
+      if (prefix.length === k) return options.push(prefix);
+      for (const r of [2, 1, 0]) build([...prefix, r]);
+    })([]);
+    function go(i, wRem, tRem) {
+      if (i === others.length) return wRem.every((v) => v === 0) && tRem.every((v) => v === 0) ? 0 : null;
+      const key = `${i}|${wRem}|${tRem}`;
+      if (memo.has(key)) return memo.get(key);
+      const left = others.length - i;
+      let result = null;
+      for (const opt of options) {
+        let ok = true;
+        let gain = 0;
+        const w2 = wRem.slice();
+        const t2 = tRem.slice();
+        for (let j = 0; j < k && ok; j++) {
+          const r = opt[j];
+          if (r === 2) ok = w2[j]-- > 0;
+          else if (r === 1) ok = t2[j]-- > 0;
+          else ok = left - wRem[j] - tRem[j] > 0;
+          gain += r;
+        }
+        if (!ok) continue;
+        if (w2.some((v, j) => v + t2[j] > left - 1)) continue;
+        const rest = go(i + 1, w2, t2);
+        if (rest == null) continue;
+        const o = others[i];
+        const p = o.pts + gain;
+        const ahead = p > target || (p === target && o.tieAhead) ? 1 : 0;
+        const total = rest + ahead;
+        if (result == null || (best === "max" ? total > result : total < result)) result = total;
+      }
+      memo.set(key, result);
+      return result;
+    }
+    return go(0, new Array(k).fill(w0), new Array(k).fill(t0));
+  }
+
+  teams.forEach((team, x) => {
+    if (only && !only.has(team.id)) return;
+    const rivals = teams.map((_, i) => i).filter((i) => i !== x);
+    // Clinched? Team x loses every open week.
+    const worst = search(
+      rivals.map((i) => ({ pts: pts[i], tieAhead: openFest || fixedAhead(i, x) })),
+      pts[x],
+      nW,
+      nT,
+      "max"
+    );
+    if (worst != null && worst <= spots - 1) {
+      status.set(team.id, "clinched");
+      return;
+    }
+    // Eliminated? Team x wins every open week.
+    if (k > 0 && nW === 0) return;
+    const bestCase = search(
+      rivals.map((i) => ({ pts: pts[i], tieAhead: !openFest && fixedAhead(i, x) })),
+      pts[x] + 2 * k,
+      nW - (k > 0 ? 1 : 0),
+      nT,
+      "min"
+    );
+    if (bestCase != null && bestCase >= spots) status.set(team.id, "eliminated");
+  });
+  return status;
+}
+
+// Display text: clinched and eliminated teams show 100% and 0%. Otherwise a
+// simulated 0 or 1 isn't a certainty, so it shows as <1% or >99%; an exact
+// result (no weeks left) shows 0% or 100%.
+export function formatOdds(p, exact, status = null) {
+  if (status === "clinched") return "100%";
+  if (status === "eliminated") return "0%";
   if (p == null) return "—";
   if (exact) return `${Math.round(p * 100)}%`;
   if (p >= 0.995) return ">99%";

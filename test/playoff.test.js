@@ -9,16 +9,16 @@ import {
   buildPlayoffInputs,
   assembleScoreboard,
 } from "../lib/espn.js";
-import { simulatePlayoffs, formatOdds } from "../public/playoff.js";
+import { simulatePlayoffs, clinchStatus, formatOdds } from "../public/playoff.js";
 
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
 
 test("player spread by position, growing with the projection", () => {
-  assert.equal(playerSd(1, 20), 8); // QB: 0.4 x 20
-  assert.equal(playerSd(1, 5), 4); // QB minimum
-  assert.equal(playerSd(3, 10), 6); // WR: 0.6 x 10
+  assert.ok(Math.abs(playerSd(1, 20) - 9.6) < 1e-9); // QB: 0.48 x 20
+  assert.equal(playerSd(1, 5), 5); // QB minimum
+  assert.ok(Math.abs(playerSd(3, 10) - 7.2) < 1e-9); // WR: 0.72 x 10
   assert.equal(playerSd(3, 0), 0); // out or on bye
-  assert.equal(playerSd(99, 10), 5.5); // unknown position: default
+  assert.ok(Math.abs(playerSd(99, 10) - 6.6) < 1e-9); // unknown position: default
 });
 
 test("best lineup fills restrictive slots first, then flex, skipping IR", () => {
@@ -73,7 +73,7 @@ test("live week: scored points are locked, the rest of each game varies", () => 
   const remaining = new Map([["2", 0.5]]);
   const d = liveWeekDistribution(raw, 13, 13, states, remaining).get(1);
   assert.equal(d.mean, 20 + 10 + 10);
-  assert.equal(d.variance, 36 * 0.5 + 36); // WR sd 6 at 10 projected
+  assert.ok(Math.abs(d.variance - (7.2 ** 2 * 0.5 + 7.2 ** 2)) < 1e-9); // WR sd 7.2 at 10 projected
 });
 
 test("simulated weeks come from games already in the records", () => {
@@ -153,4 +153,82 @@ test("odds display", () => {
   assert.equal(formatOdds(1, true), "100%");
   assert.equal(formatOdds(0, true), "0%");
   assert.equal(formatOdds(null, false), "—");
+});
+
+// 11 teams, 6 spots, like the league. Records as [wins, losses, ties].
+function league(records, { fest = [], openWeeks = [14], festWeeks = [14] } = {}) {
+  const teams = records.map(([w, l, t = 0], i) => ({ id: i + 1, wins: w, losses: l, ties: t, fest: fest[i] ?? 100, seed: i + 1 }));
+  const weeks = openWeeks.map((week) => ({ week, fest: festWeeks.includes(week), teams: teams.map((t) => ({ id: t.id, mean: 100, sd: 20 })) }));
+  return { spots: 6, teams, weeks };
+}
+
+test("clinched and eliminated with one week left", () => {
+  // 13-0 is in no matter what; 0-13 is out no matter what.
+  const recs = [[13, 0], [9, 4], [8, 5], [7, 6], [7, 6], [7, 6], [6, 7], [6, 7], [5, 8], [4, 9], [0, 13]];
+  const st = clinchStatus(league(recs));
+  assert.equal(st.get(1), "clinched");
+  assert.equal(st.get(11), "eliminated");
+  assert.equal(st.get(6), null); // 7-6: depends on the last week
+  // 9-4: at worst 9-5. At most 5 teams can reach 9-5 or better (8-5 team and
+  // the 7-6 teams can't all win), so... check it's not called eliminated.
+  assert.notEqual(st.get(2), "eliminated");
+});
+
+test("clinch depends on whether ties can still go either way", () => {
+  // Team 1 (8-5) loses week 14 → 8-6. Five teams at 7-6 can each reach 8-6
+  // with a win, and the 7-6-type ties then decide: plus team 2 (9-4) ahead.
+  const recs = [[8, 5], [9, 4], [7, 6], [7, 6], [7, 6], [7, 6], [7, 6], [3, 10], [3, 10], [3, 10], [3, 10]];
+  // Week 14 is a fest week: ties can go either way → not clinched.
+  assert.equal(clinchStatus(league(recs)).get(1), null);
+  // Week 14 not a fest week, and team 1 has the best fixed fest total: it wins
+  // every tie at 8-6, and only team 2 can finish above 8-6 → clinched.
+  const fest = [500, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100];
+  assert.equal(clinchStatus(league(recs, { fest, festWeeks: [] })).get(1), "clinched");
+  // Same, but team 1 has the lowest fest total: it loses ties → not clinched.
+  const low = [1, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100];
+  assert.equal(clinchStatus(league(recs, { fest: low, festWeeks: [] })).get(1), null);
+});
+
+test("week results are limited: 5 wins, 1 tie, 5 losses each week", () => {
+  // Team 7 (5-8) can reach 6-8 at best. Teams 1-6 are 7-6: if they all lose
+  // they stay 7-7, still ahead → team 7 eliminated.
+  const recs = [[7, 6], [7, 6], [7, 6], [7, 6], [7, 6], [7, 6], [5, 8], [5, 8], [5, 8], [5, 8], [5, 8]];
+  assert.equal(clinchStatus(league(recs)).get(7), "eliminated");
+  // Teams 1-6 at 7-6 vs the 5-8 teams: the 5-8 teams can reach at most 6-8,
+  // below 7-7, so every 7-6 team has clinched.
+  const st = clinchStatus(league(recs));
+  for (let id = 1; id <= 6; id++) assert.equal(st.get(id), "clinched");
+});
+
+test("two open weeks, and decided weeks are applied first", () => {
+  const recs = [[12, 0], [6, 6], [6, 6], [6, 6], [6, 6], [6, 6], [6, 6], [6, 6], [6, 6], [6, 6], [0, 12]];
+  const inp = league(recs, { openWeeks: [13, 14], festWeeks: [13, 14] });
+  let st = clinchStatus(inp);
+  assert.equal(st.get(1), "clinched");
+  assert.equal(st.get(11), "eliminated"); // 0-12 can reach 2-12 at best
+  assert.equal(st.get(5), null);
+  // Week 13 already decided (no spread): team 5 scored most, team 11 least.
+  inp.weeks[0].teams = inp.weeks[0].teams.map((t) => ({ id: t.id, mean: t.id === 5 ? 200 : 150 - t.id, sd: 0 }));
+  st = clinchStatus(inp);
+  assert.equal(st.get(1), "clinched");
+  // Too many open weeks: no check.
+  const many = league(recs, { openWeeks: [11, 12, 13, 14] });
+  assert.ok([...clinchStatus(many).values()].every((v) => v === null));
+});
+
+test("clinched and eliminated agree with the simulation", () => {
+  const data = assembleScoreboard({
+    raw: fixture("sample-league.json"),
+    rosterRaw: fixture("sample-league.json"),
+    nflRaw: fixture("sample-nfl.json"),
+    futureRosters: new Map([[14, fixture("sample-roster-14.json")]]),
+    records: [],
+  });
+  const { odds } = simulatePlayoffs(data.playoff);
+  for (const [id, st] of clinchStatus(data.playoff)) {
+    if (st === "clinched") assert.equal(odds.get(id), 1);
+    if (st === "eliminated") assert.equal(odds.get(id), 0);
+  }
+  assert.equal(formatOdds(0.999, false, "clinched"), "100%");
+  assert.equal(formatOdds(0.001, false, "eliminated"), "0%");
 });
