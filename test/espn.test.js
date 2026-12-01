@@ -1,12 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { addFestTotals, addProjections, buildActivePlayers, gameStates, gameRemaining, fractionRemaining, liveProjection, hasRosters, buildScoreboard, fetchLeague, leagueUrl, EspnError, normalizeEspnS2, normalizeSwid } from "../lib/espn.js";
+import { addFestTotals, rankStandings, weekProjections, futureFestWeeks, addProjections, buildActivePlayers, gameStates, gameRemaining, fractionRemaining, liveProjection, hasRosters, buildScoreboard, fetchLeague, leagueUrl, EspnError, normalizeEspnS2, normalizeSwid } from "../lib/espn.js";
 
 const sample = JSON.parse(readFileSync(new URL("./fixtures/sample-league.json", import.meta.url)));
 const sampleNfl = JSON.parse(readFileSync(new URL("./fixtures/sample-nfl.json", import.meta.url)));
 
-test("league records replace ESPN records and set standings by list order", () => {
+test("league records replace ESPN records; standings rank by record", () => {
   const raw = {
     status: { currentMatchupPeriod: 1 },
     teams: [
@@ -27,8 +27,8 @@ test("league records replace ESPN records and set standings by list order", () =
   const sb = buildScoreboard(raw, records);
   const [a, b, c] = sb.teams;
   assert.deepEqual([a.wins, a.losses, a.ties, a.standing], [9, 2, 0, 1]);
-  assert.deepEqual([b.wins, b.losses, b.standing], [4, 7, 7]); // unlisted keeps ESPN values
-  assert.deepEqual([c.wins, c.losses, c.ties, c.standing], [5, 5, 1, 6]);
+  assert.deepEqual([b.wins, b.losses, b.standing], [4, 7, 3]); // unlisted keeps ESPN's record, ranked with the rest
+  assert.deepEqual([c.wins, c.losses, c.ties, c.standing], [5, 5, 1, 2]);
   assert.equal(c.pct, 5.5 / 11);
   assert.equal(a.name, "Cook\u2019n  Lamb"); // name itself is unchanged
 });
@@ -250,4 +250,61 @@ test("fest totals add finished weeks' finals to the current week", () => {
   ];
   const wk15 = addFestTotals(teams(), done, 15);
   assert.deepEqual(wk15.map((t) => [t.totalPoints, t.totalProjected]), [[319.5, 319.5], [271, 271]]);
+});
+
+test("projected fest total includes future weeks' projections", () => {
+  const side = (teamId, totalPoints) => ({ teamId, totalPoints });
+  const schedule = [{ matchupPeriodId: 12, home: side(1, 100), away: side(2, 90) }];
+  const teams = () => [
+    { id: 1, points: 40, projected: 110 },
+    { id: 2, points: 10, projected: 95 },
+  ];
+  const future = new Map([[14, new Map([[1, 120.5], [2, 99]])]]);
+  // Week 13: 12 final + 13 live projection + 14 projection.
+  const wk13 = addFestTotals(teams(), schedule, 13, [12, 13, 14], future);
+  assert.deepEqual(wk13.map((t) => [t.totalPoints, t.totalProjected]), [[140, 330.5], [100, 284]]);
+  // Week 14's projection missing for a team counts as 0.
+  const partial = addFestTotals(teams(), schedule, 13, [12, 13, 14], new Map([[14, new Map([[1, 120.5]])]]));
+  assert.equal(partial[1].totalProjected, 185);
+  assert.deepEqual(futureFestWeeks(12), [13, 14]);
+  assert.deepEqual(futureFestWeeks(14), []);
+  assert.deepEqual(futureFestWeeks(11), []);
+});
+
+test("future week projections sum starters only", () => {
+  const entry = (slot, proj, sp = 14) => ({
+    lineupSlotId: slot,
+    playerPoolEntry: { player: { stats: [{ statSourceId: 1, statSplitTypeId: 1, scoringPeriodId: sp, appliedTotal: proj }, { statSourceId: 0, scoringPeriodId: sp, appliedTotal: 99 }] } },
+  });
+  const raw = {
+    teams: [
+      { id: 1, roster: { entries: [entry(0, 20.5), entry(2, 10), entry(20, 50), entry(21, 50), entry(4, 7, 13)] } },
+      { id: 2, roster: { entries: [] } },
+    ],
+  };
+  const proj = weekProjections(raw, 14);
+  assert.equal(proj.get(1), 30.5);
+  assert.equal(proj.has(2), false);
+});
+
+test("standing ties are broken by fest total points", () => {
+  const t = (id, wins, losses, totalPoints, standing) => ({ id, wins, losses, ties: 0, pct: wins / (wins + losses), totalPoints, standing });
+  const teams = rankStandings([t(1, 9, 3, 200, 1), t(2, 9, 3, 250, 2), t(3, 7, 5, 300, 3), t(4, 7, 5, null, 4)]);
+  assert.deepEqual(teams.map((x) => x.standing), [2, 1, 3, 4]);
+  // Projected standings break ties the same way.
+  const proj = addProjections([
+    { id: 1, standing: 1, projected: 100, wins: 5, losses: 5, ties: 0, totalPoints: 150 },
+    { id: 2, standing: 2, projected: 90, wins: 6, losses: 4, ties: 0, totalPoints: 180 },
+    { id: 3, standing: 3, projected: 80, wins: 4, losses: 6, ties: 0, totalPoints: 100 },
+  ]);
+  // 1 wins → 6-5, 2 ties → 6-4-1, 3 loses → 4-7. 6-4-1 (.591) > 6-5 (.545).
+  assert.deepEqual(proj.map((x) => x.projStanding), [2, 1, 3]);
+  const tied = addProjections([
+    { id: 1, standing: 1, projected: 100, wins: 5, losses: 6, ties: 0, totalPoints: 150 },
+    { id: 2, standing: 2, projected: 50, wins: 6, losses: 5, ties: 0, totalPoints: 180 },
+    { id: 3, standing: 3, projected: 80, wins: 6, losses: 6, ties: 0, totalPoints: 100 },
+  ]);
+  // 1 → 6-6, 2 → 6-6, 3 (median) → 6-6-1: all .500, so total points decide: 2 (180), 1 (150), 3 (100).
+  assert.deepEqual(tied.map((x) => [x.projWins, x.projLosses, x.projTies]), [[6, 6, 0], [6, 6, 0], [6, 6, 1]]);
+  assert.deepEqual(tied.map((x) => x.projStanding), [2, 1, 3]);
 });
