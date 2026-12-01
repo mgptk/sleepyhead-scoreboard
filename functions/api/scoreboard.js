@@ -22,6 +22,9 @@ import {
   gameRemaining,
   hasRosters,
   buildActivePlayers,
+  currentWeekOf,
+  futureFestWeeks,
+  weekProjections,
 } from "../../lib/espn.js";
 
 const LIVE_CACHE_SECONDS = 4;
@@ -33,6 +36,26 @@ const DEFAULT_SEASON = "2026";
 // Cloudflare Cache API, which is shared across isolates in a data center.
 let memo = null; // { key, expires, body, ttl }
 let inflight = null; // { key, promise }
+
+// Projections for future fest weeks change slowly, so they're kept longer.
+const FUTURE_CACHE_SECONDS = 600;
+let futureMemo = null; // { key, expires, value: Map(week → Map(teamId → points)) }
+
+async function loadFutureProjections(creds, week) {
+  const weeks = futureFestWeeks(week);
+  const key = `${creds.leagueId}:${creds.season}:${week}`;
+  if (!weeks.length) return new Map();
+  if (futureMemo && futureMemo.key === key && futureMemo.expires > Date.now()) return futureMemo.value;
+  const results = await Promise.allSettled(
+    weeks.map((w) => fetchLeague({ ...creds, views: ["mRoster"], scoringPeriodId: w }).then((r) => weekProjections(r, w)))
+  );
+  const value = new Map();
+  results.forEach((r, i) => { if (r.status === "fulfilled" && r.value.size) value.set(weeks[i], r.value); });
+  // Only keep a complete set for the full time; retry sooner if something was missing.
+  const complete = value.size === weeks.length;
+  futureMemo = { key, expires: Date.now() + (complete ? FUTURE_CACHE_SECONDS : 60) * 1000, value };
+  return value;
+}
 
 function json(body, status = 200) {
   return new Response(body, {
@@ -52,7 +75,8 @@ async function load(env) {
     swid: env.ESPN_SWID,
   };
   const raw = await fetchLeague(creds);
-  const data = buildScoreboard(raw);
+  const future = await loadFutureProjections(creds, currentWeekOf(raw)).catch(() => new Map());
+  const data = buildScoreboard(raw, undefined, future);
 
   // Active players. A failure here never breaks the scoreboard itself.
   try {
