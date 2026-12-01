@@ -89,6 +89,7 @@ test("simulated weeks come from games already in the records", () => {
   let inp = buildPlayoffInputs({ teams: [team(1, 9, 3, 0, 50, 120), team(2, 8, 4, 0, 40, 105)], raw, week: 13, live, future });
   assert.deepEqual(inp.weeks.map((w) => w.week), [13, 14]);
   assert.deepEqual(inp.weeks[0].teams[0], { id: 1, mean: 120, sd: 10 });
+  assert.equal(inp.weeks[0].decided, false);
   assert.deepEqual(inp.weeks[1].teams[1], { id: 2, mean: 100, sd: 15 });
   assert.deepEqual(inp.teams.map((t) => t.fest), [100, 80]); // week 12 final locked in
 
@@ -100,14 +101,15 @@ test("simulated weeks come from games already in the records", () => {
   // Records still through week 12 but ESPN already in week 14: week 13's
   // final is locked (no spread), week 14 is live.
   inp = buildPlayoffInputs({ teams: [team(1, 9, 3, 0, 0, 110), team(2, 8, 4, 0, 0, 100)], raw, week: 14, live, future });
-  assert.deepEqual(inp.weeks.map((w) => [w.week, w.teams[0].mean, w.teams[0].sd]), [[13, 90, 0], [14, 120, 10]]);
+  // (week 14's mean is ESPN's team projection, 110; spread from the live data)
+  assert.deepEqual(inp.weeks.map((w) => [w.week, w.decided, w.teams[0].mean, w.teams[0].sd]), [[13, true, 90, 0], [14, false, 110, 10]]);
   assert.equal(inp.spots, 6);
 });
 
 test("simulation: locked weeks give exact results; fest points break ties", () => {
   const teams = [1, 2, 3].map((id) => ({ id, wins: 5, losses: 5, ties: 0, fest: 0, seed: id }));
   // One locked week: 3 scores most (W), 2 median (T), 1 least (L). 2 spots.
-  const week = { week: 14, fest: true, teams: [{ id: 1, mean: 80, sd: 0 }, { id: 2, mean: 90, sd: 0 }, { id: 3, mean: 100, sd: 0 }] };
+  const week = { week: 14, fest: true, decided: true, teams: [{ id: 1, mean: 80, sd: 0 }, { id: 2, mean: 90, sd: 0 }, { id: 3, mean: 100, sd: 0 }] };
   const { odds } = simulatePlayoffs({ spots: 2, teams, weeks: [week] }, { iterations: 50 });
   assert.deepEqual([...odds.values()], [0, 1, 1]);
 
@@ -207,7 +209,8 @@ test("two open weeks, and decided weeks are applied first", () => {
   assert.equal(st.get(1), "clinched");
   assert.equal(st.get(11), "eliminated"); // 0-12 can reach 2-12 at best
   assert.equal(st.get(5), null);
-  // Week 13 already decided (no spread): team 5 scored most, team 11 least.
+  // Week 13 already decided: team 5 scored most, team 11 least.
+  inp.weeks[0].decided = true;
   inp.weeks[0].teams = inp.weeks[0].teams.map((t) => ({ id: t.id, mean: t.id === 5 ? 200 : 150 - t.id, sd: 0 }));
   st = clinchStatus(inp);
   assert.equal(st.get(1), "clinched");
@@ -231,4 +234,41 @@ test("clinched and eliminated agree with the simulation", () => {
   }
   assert.equal(formatOdds(0.999, false, "clinched"), "100%");
   assert.equal(formatOdds(0.001, false, "eliminated"), "0%");
+});
+
+test("the league's real week 13 standings: nothing decided before kickoff", () => {
+  // Standings from Dec 1 with weeks 13 and 14 still to play.
+  const recs = [[9, 3], [9, 3], [7, 5], [7, 5], [6, 5, 1], [6, 6], [5, 6, 1], [5, 7], [5, 7], [4, 8], [2, 10]];
+  const teams = recs.map(([w, l, t = 0], i) => ({ id: i + 1, wins: w, losses: l, ties: t, fest: 100, seed: i + 1 }));
+  // Even if week 13's spreads came through as 0, the week isn't decided.
+  const weeks = [13, 14].map((week) => ({ week, fest: true, decided: false, teams: teams.map((t) => ({ id: t.id, mean: week === 13 ? 0 : 110, sd: week === 13 ? 0 : 20 })) }));
+  const st = clinchStatus({ spots: 6, teams, weeks });
+  const name = ["Brock", "Cook", "Pickens", "Love", "Emeka", "You Likey", "Benja", "Bijst", "Pukake", "Epstienne", "Chiggys"];
+  const result = Object.fromEntries(name.map((n, i) => [n, st.get(i + 1)]));
+  assert.deepEqual(result, {
+    Brock: "clinched", // 9-5 at worst; at most 3 teams can reach 9-5
+    Cook: "clinched",
+    Pickens: null, // 7-7 at worst: the 5-7 teams can reach 7-7 too
+    Love: null,
+    Emeka: null,
+    "You Likey": null,
+    Benja: null,
+    Bijst: null, // can reach 7-7
+    Pukake: null,
+    Epstienne: null, // 6-8 at best, and can still squeeze into 6th on fest points
+    Chiggys: "eliminated", // 4-10 at best: nine teams are already past that
+  });
+});
+
+test("current week: no player spread falls back to a team spread; mean is ESPN's projection", () => {
+  const raw = { schedule: [] };
+  const teams = [{ id: 1, wins: 6, losses: 6, ties: 0, points: 0, projected: 110, standing: 1 }];
+  const live = new Map([[1, { mean: 0, variance: 0 }]]); // projections missing before kickoff
+  const inp = buildPlayoffInputs({ teams, raw, week: 13, live });
+  assert.equal(inp.weeks[0].teams[0].mean, 110);
+  assert.ok(inp.weeks[0].teams[0].sd > 15);
+  // Future week with no usable projection: ESPN's current projection and a team spread.
+  const fut = buildPlayoffInputs({ teams, raw, week: 13, live, future: new Map([[14, new Map([[1, { mean: 0, variance: 0 }]])]]) });
+  assert.equal(fut.weeks[1].teams[0].mean, 110);
+  assert.ok(fut.weeks[1].teams[0].sd > 15);
 });
