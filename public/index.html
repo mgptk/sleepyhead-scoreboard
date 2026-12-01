@@ -20,8 +20,9 @@
 
     <div class="modebar">
       <div class="segmented" role="group" aria-label="Standing and record view">
-        <button type="button" data-mode="current" aria-pressed="true">Current</button>
-        <button type="button" data-mode="projected" aria-pressed="false">Projected</button>
+        <button type="button" data-mode="current" aria-pressed="true" aria-label="Current"><span class="lbl-full">Current</span><span class="lbl-abbr">Curr</span></button>
+        <button type="button" data-mode="projected" aria-pressed="false" aria-label="Projected"><span class="lbl-full">Projected</span><span class="lbl-abbr">Proj</span></button>
+        <button type="button" data-mode="total" aria-pressed="false">Total</button>
       </div>
       <button id="players-toggle" class="players-btn" type="button" aria-pressed="false">
         <span class="live-dot" aria-hidden="true"></span>Active Players

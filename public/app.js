@@ -21,7 +21,7 @@ const state = {
   data: null,
   sortKey: "points",
   sortDir: "desc",
-  mode: "current", // "current" or "projected": which Standing and W-L to show
+  mode: "current", // "current", "projected" (Standing and W-L) or "total" (fest points)
   view: "teams", // "teams" (scoreboard) or "players" (active players)
   pSortKey: "points",
   pSortDir: "desc",
@@ -45,6 +45,13 @@ function view(t) {
   return { standing: t.standing, wins: t.wins, losses: t.losses, ties: t.ties, pct: t.pct };
 }
 
+// Points and projection for the selected mode: this week's, or in "total"
+// mode the Splooge fest totals (weeks 12–14).
+function scores(t) {
+  if (state.mode === "total") return { points: t.totalPoints, projected: t.totalProjected };
+  return { points: t.points, projected: t.projected };
+}
+
 function recordValue(v) {
   if (v.wins == null) return null;
   const games = v.wins + v.losses + v.ties;
@@ -55,7 +62,7 @@ function recordValue(v) {
 function sortValue(t, key) {
   if (key === "record") return recordValue(view(t));
   if (key === "standing") return view(t).standing;
-  return t[key];
+  return scores(t)[key];
 }
 
 function sortedTeams(teams, key, dir) {
@@ -124,8 +131,9 @@ function renderRows() {
     const v = view(t);
     row.append(el("span", "c-std", v.standing == null ? "—" : String(v.standing)));
     row.append(el("span", "c-rec", fmtRecord(v)));
-    row.append(el("span", "c-pts", fmtPoints(t.points)));
-    row.append(el("span", "c-proj", fmtPoints(t.projected)));
+    const sc = scores(t);
+    row.append(el("span", "c-pts", fmtPoints(sc.points)));
+    row.append(el("span", "c-proj", fmtPoints(sc.projected)));
     frag.append(row);
   });
   rowsEl.replaceChildren(frag);
