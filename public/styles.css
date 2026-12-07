@@ -196,6 +196,15 @@ button { font: inherit; color: inherit; }
   background: var(--cutoff);
 }
 .players-btn[aria-pressed="true"] .live-dot { background: var(--accent-text); }
+.players-btn:not(.live) .live-dot { display: none; }
+.players-note {
+  flex: none;
+  padding: 6px var(--pad);
+  border-bottom: 1px solid var(--divider);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
 
 /* Board */
 .board {

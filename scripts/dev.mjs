@@ -20,9 +20,12 @@ createServer(async (req, res) => {
       const fixture = async (name) => JSON.parse(await readFile(new URL(`../test/fixtures/${name}`, import.meta.url)));
       const raw = await fixture("sample-league.json");
       const nflRaw = await fixture("sample-nfl.json");
+      // SAMPLE_IDLE=1: no game in progress (in-progress sample games count as finished).
+      if (process.env.SAMPLE_IDLE === "1") {
+        for (const ev of nflRaw.events) if (ev.competitions[0].status.type.state === "in") ev.competitions[0].status.type.state = "post";
+      }
       const futureRosters = new Map([[14, await fixture("sample-roster-14.json")]]);
       const data = { ...assembleScoreboard({ raw, rosterRaw: raw, nflRaw, futureRosters }), fetchedAt: new Date().toISOString(), sample: true };
-      if (process.env.SAMPLE_IDLE === "1") data.gameActive = false;
       res.writeHead(200, { "Content-Type": "application/json" });
       return res.end(JSON.stringify(data));
     }

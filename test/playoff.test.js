@@ -272,3 +272,66 @@ test("current week: no player spread falls back to a team spread; mean is ESPN's
   assert.equal(fut.weeks[1].teams[0].mean, 110);
   assert.ok(fut.weeks[1].teams[0].sd > 15);
 });
+
+// ---- Upcoming players ------------------------------------------------------
+
+import { nextKickoff, buildUpcomingPlayers, nflScoreboardUrl } from "../lib/espn.js";
+
+test("next kickoff: all games sharing the earliest start time", () => {
+  const game = (state, date, a, b) => ({ date, competitions: [{ date, status: { type: { state } }, competitors: [{ team: { id: a } }, { team: { id: b } }] }] });
+  const sunday = { events: [
+    game("pre", "2026-12-13T18:00Z", "1", "2"), // 1 PM ET
+    game("pre", "2026-12-13T18:00Z", "3", "4"), // 1 PM ET
+    game("pre", "2026-12-13T21:25Z", "5", "6"), // 4:25 PM ET
+    game("pre", "2026-12-14T01:20Z", "7", "8"), // Sunday night
+    game("post", "2026-12-11T01:15Z", "9", "10"), // Thursday, finished
+  ] };
+  const next = nextKickoff(sunday);
+  assert.equal(next.kickoff, "2026-12-13T18:00:00.000Z");
+  assert.deepEqual([...next.teams].sort(), ["1", "2", "3", "4"]);
+  // Monday: only the Monday night game is left.
+  const monday = { events: [game("post", "2026-12-06T18:00Z", "1", "2"), game("pre", "2026-12-08T01:15Z", "11", "12")] };
+  assert.deepEqual([...nextKickoff(monday).teams].sort(), ["11", "12"]);
+  // Nothing left to play.
+  assert.equal(nextKickoff({ events: [game("post", "2026-12-06T18:00Z", "1", "2")] }), null);
+});
+
+test("upcoming players: starters in the next game(s), with pregame projections", () => {
+  const data = assembleScoreboard({
+    raw: fixture("sample-league.json"),
+    rosterRaw: fixture("sample-league.json"),
+    nflRaw: fixture("sample-nfl.json"),
+    records: [],
+  });
+  // Sample games are in progress, so the Upcoming list isn't built.
+  assert.equal(data.gameActive, true);
+  assert.deepEqual(data.upcomingPlayers, []);
+  assert.equal(data.upcomingKickoff, null);
+
+  // Same week with no game in progress: the next slot is the two 4:25 games.
+  const nfl = fixture("sample-nfl.json");
+  for (const ev of nfl.events) if (ev.competitions[0].status.type.state === "in") ev.competitions[0].status.type.state = "post";
+  const idle = assembleScoreboard({ raw: fixture("sample-league.json"), rosterRaw: fixture("sample-league.json"), nflRaw: nfl, records: [] });
+  assert.equal(idle.gameActive, false);
+  assert.deepEqual(idle.activePlayers, []);
+  assert.equal(idle.upcomingKickoff, "2026-12-06T21:25:00.000Z");
+  const next = nextKickoff(nfl);
+  assert.equal(next.teams.size, 4);
+  const raw = fixture("sample-league.json");
+  const entries = raw.schedule.filter((m) => m.matchupPeriodId === 13).flatMap((m) => [m.home, m.away]).filter(Boolean)
+    .flatMap((s) => s.rosterForCurrentScoringPeriod.entries);
+  const expected = entries.filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21 && next.teams.has(String(e.playerPoolEntry.player.proTeamId)));
+  assert.equal(idle.upcomingPlayers.length, expected.length);
+  assert.ok(idle.upcomingPlayers.length > 0);
+  for (const p of idle.upcomingPlayers) assert.ok(p.projected === p.pregameProjected);
+  // Helper with no next game.
+  assert.deepEqual(buildUpcomingPlayers(raw, idle.teams, null, 13, 13), []);
+});
+
+test("NFL scoreboard URL asks for the fantasy week", () => {
+  assert.equal(nflScoreboardUrl(), "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard");
+  assert.equal(
+    nflScoreboardUrl({ week: 14, season: "2026" }),
+    "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=14&dates=2026"
+  );
+});

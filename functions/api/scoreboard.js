@@ -80,7 +80,7 @@ async function load(env) {
     hasRosters(raw, week)
       ? raw
       : fetchLeague({ ...creds, views: ROSTER_VIEWS, scoringPeriodId: raw.scoringPeriodId, matchupPeriodId: week }).catch(() => null),
-    fetchNflGames().catch(() => null),
+    fetchNflGames({ week: raw.scoringPeriodId, season: creds.season }).catch(() => null),
     loadFutureRosters(creds, week).catch(() => new Map()),
   ]);
 
