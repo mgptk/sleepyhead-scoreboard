@@ -215,20 +215,43 @@ function rollTitleWord() {
   setTimeout(() => { if (old.isConnected) done(); }, 1000);
 }
 
+// "active" while an NFL game is in progress (or when that's unknown);
+// otherwise "upcoming": the starters in the next game(s).
+function playersMode() {
+  return state.data && state.data.gameActive === false ? "upcoming" : "active";
+}
+
+function kickoffText(iso) {
+  const d = new Date(iso);
+  const day = d.toLocaleDateString([], { weekday: "short" });
+  const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return `Kickoff ${day} ${time}`;
+}
+
 function renderPlayers() {
   const d = state.data;
   if (!d) return;
-  if (d.activePlayers == null) {
+  const upcoming = playersMode() === "upcoming";
+  const list = upcoming ? d.upcomingPlayers : d.activePlayers;
+  const note = $("players-note");
+  note.hidden = !(state.view === "players" && upcoming && d.upcomingKickoff);
+  if (!note.hidden) note.textContent = kickoffText(d.upcomingKickoff);
+  if (list == null) {
     rowsEl.replaceChildren(el("div", "empty", d.playersError || "Live player data is unavailable right now."));
     return;
   }
-  if (!d.activePlayers.length) {
-    rowsEl.replaceChildren(el("div", "empty", "No starters are in a game right now."));
+  if (!list.length) {
+    const msg = !upcoming
+      ? "No starters are in a game right now."
+      : d.upcomingKickoff
+        ? "No starters are playing in the next game."
+        : "No more games this week.";
+    rowsEl.replaceChildren(el("div", "empty", msg));
     return;
   }
   const teamsById = new Map(d.teams.map((t) => [t.id, t]));
   const frag = document.createDocumentFragment();
-  for (const p of sortedPlayers(d.activePlayers, state.pSortKey, state.pSortDir)) {
+  for (const p of sortedPlayers(list, state.pSortKey, state.pSortDir)) {
     const row = el("div", "row");
     row.setAttribute("role", "row");
     const player = el("span", "c-player");
@@ -258,6 +281,7 @@ function setView(view) {
   boardEl.classList.toggle("players", players);
   document.querySelector(".teams-head").hidden = players;
   document.querySelector(".players-head").hidden = !players;
+  if (!players) $("players-note").hidden = true;
   playersBtn.setAttribute("aria-pressed", String(players));
   document.querySelector(".segmented").classList.toggle("dimmed", players);
   rowsEl.scrollTop = 0;
@@ -297,6 +321,10 @@ function renderSortHeaders() {
 function renderHeader() {
   const d = state.data;
   if (!d) return;
+  // Players button: "Active Players" with a live dot during games, else "Upcoming".
+  const upcoming = playersMode() === "upcoming";
+  $("players-label").textContent = upcoming ? "Upcoming" : "Active Players";
+  playersBtn.classList.toggle("live", !upcoming);
   const parts = [];
   if (d.week != null) parts.push(`Week ${d.week}`);
   if (d.fetchedAt) {
