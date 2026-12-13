@@ -13,12 +13,38 @@ const TITLE_WORDS = ["Week", "Break", "Fest", "Party", "Mania", "Spectacular", "
 const RECENT_WORDS = 6;
 const recentWords = ["Week"]; // the page starts on "Splooge Week"
 
+// Default sort for each screen, applied whenever the screen is opened.
+const SCREEN_SORT = {
+  current: { key: "record", dir: "desc" },
+  total: { key: "points", dir: "desc" },
+  active: { key: "points", dir: "desc" },
+  upcoming: { key: "projected", dir: "desc" },
+};
+
+function resetTeamSort() {
+  const d = SCREEN_SORT[state.mode];
+  state.sortKey = d.key;
+  state.sortDir = d.dir;
+  renderSortHeaders();
+}
+
+// Resets the players sort when the players screen changes between Active
+// Players and Upcoming (or is opened with force).
+function resetPlayerSort(force = false) {
+  const mode = playersMode();
+  if (!force && state.pSortFor === mode) return;
+  state.pSortFor = mode;
+  state.pSortKey = SCREEN_SORT[mode].key;
+  state.pSortDir = SCREEN_SORT[mode].dir;
+  renderSortHeaders();
+}
+
 // Default sort direction for each sortable column.
 const DEFAULT_DIR = { playoff: "desc", record: "desc", points: "desc", projected: "desc" };
 
 const state = {
   data: null,
-  sortKey: "points",
+  sortKey: "record",
   sortDir: "desc",
   mode: "current", // "current" (this week's points) or "total" (fest points)
   odds: null, // { odds: Map(team id → playoff chance), exact }
@@ -26,6 +52,7 @@ const state = {
   view: "teams", // "teams" (scoreboard) or "players" (active players)
   pSortKey: "points",
   pSortDir: "desc",
+  pSortFor: null, // players mode ("active" / "upcoming") the sort was last reset for
   loading: false,
   timer: null,
 };
@@ -231,6 +258,7 @@ function kickoffText(iso) {
 function renderPlayers() {
   const d = state.data;
   if (!d) return;
+  resetPlayerSort();
   const upcoming = playersMode() === "upcoming";
   const list = upcoming ? d.upcomingPlayers : d.activePlayers;
   const note = $("players-note");
@@ -423,6 +451,7 @@ document.querySelectorAll(".segmented button").forEach((btn) => {
   btn.addEventListener("click", () => {
     if (state.mode === btn.dataset.mode && state.view === "teams") return;
     state.mode = btn.dataset.mode;
+    resetTeamSort();
     document.querySelectorAll(".segmented button").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode));
     });
@@ -431,7 +460,15 @@ document.querySelectorAll(".segmented button").forEach((btn) => {
   });
 });
 
-playersBtn.addEventListener("click", () => setView(state.view === "players" ? "teams" : "players"));
+playersBtn.addEventListener("click", () => {
+  if (state.view === "players") {
+    resetTeamSort();
+    setView("teams");
+  } else {
+    resetPlayerSort(true);
+    setView("players");
+  }
+});
 
 
 document.addEventListener("visibilitychange", () => {
