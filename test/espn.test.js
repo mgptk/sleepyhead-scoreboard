@@ -188,6 +188,13 @@ test("live projection", () => {
   assert.equal(liveProjection(20, 10, 0), 20); // game effectively over
   assert.equal(liveProjection(3, 12, null), 12); // no clock data → pregame
   assert.equal(liveProjection(3, null, 0.5), null);
+  // Defense (D/ST, position 16): change from the 10-point start, scaled.
+  assert.equal(liveProjection(11, 6, 0.75, 16), 8); // the example: 11 - (10 - 6) x 0.75
+  assert.equal(liveProjection(10, 6, 1, 16), 6); // kickoff: pregame projection
+  assert.equal(liveProjection(7, 6, 0, 16), 7); // game over: current points
+  assert.equal(liveProjection(10, 12, 0.5, 16), 11); // projected above 10: rises
+  assert.equal(liveProjection(0, 6, null, 16), 6); // no clock (e.g. before kickoff): pregame
+  assert.equal(liveProjection(11, 6, 0.75, 3), 15.5); // other positions unchanged
 });
 
 test("fest totals add finished weeks' finals to the current week", () => {

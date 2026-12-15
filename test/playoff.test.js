@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   playerSd,
   bestLineup,
+  buildActivePlayers,
   weekProjections,
   liveWeekDistribution,
   buildPlayoffInputs,
@@ -334,4 +335,25 @@ test("NFL scoreboard URL asks for the fantasy week", () => {
     nflScoreboardUrl({ week: 14, season: "2026" }),
     "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=14&dates=2026"
   );
+});
+
+test("defense live projection in Active Players and the playoff live week", () => {
+  const dst = (proTeamId, actual, projected) => ({
+    playerId: 500 + proTeamId,
+    lineupSlotId: 16,
+    playerPoolEntry: { player: { id: 500 + proTeamId, fullName: `D/ST ${proTeamId}`, proTeamId, defaultPositionId: 16, stats: [
+      { statSourceId: 0, statSplitTypeId: 1, scoringPeriodId: 14, appliedTotal: actual },
+      { statSourceId: 1, statSplitTypeId: 1, scoringPeriodId: 14, appliedTotal: projected },
+    ] } },
+  });
+  const raw = { schedule: [{ matchupPeriodId: 14, home: { teamId: 1, rosterForCurrentScoringPeriod: { entries: [
+    dst(1, 11, 6), // end of the 1st quarter
+    dst(2, 0, 7), // not started: ESPN may show 0 before kickoff
+  ] } } }] };
+  const states = new Map([["1", "in"], ["2", "pre"]]);
+  const remaining = new Map([["1", 0.75]]);
+  const players = buildActivePlayers(raw, [{ id: 1, name: "T", abbrev: "T" }], states, 14, 14, remaining);
+  assert.deepEqual(players.map((p) => [p.name, p.points, p.projected]), [["D/ST 1", 11, 8]]);
+  const d = liveWeekDistribution(raw, 14, 14, states, remaining).get(1);
+  assert.equal(d.mean, 8 + 7); // in progress: 8; not started: pregame 7
 });
