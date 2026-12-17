@@ -4,6 +4,8 @@
 //   ESPN_S2    – the espn_s2 cookie from a logged-in browser
 //   ESPN_SWID  – the SWID cookie (with or without curly braces)
 // Optional variables:
+//   PHASE      – "splooge" or "sacko" to force a view; otherwise weeks 15+
+//                show the Sacko view and earlier weeks the Splooge Fest view
 //   LEAGUE_ID  – defaults to 58300197
 //   SEASON     – defaults to 2026
 //
@@ -22,6 +24,7 @@ import {
   futureFestWeeks,
   assembleScoreboard,
 } from "../../lib/espn.js";
+import { SACKO_WEEKS, assembleSacko, phaseFor } from "../../lib/sacko.js";
 
 const LIVE_CACHE_SECONDS = 4;
 const IDLE_CACHE_SECONDS = 30;
@@ -64,6 +67,30 @@ function json(body, status = 200) {
   });
 }
 
+// Sacko view: each Sacko week's lineups (view=mRoster). Finished and future
+// weeks change slowly and are kept FUTURE_CACHE_SECONDS; the current week is
+// fetched on every load.
+const sackoMemo = new Map(); // `${league}:${season}:${week}:${current}` → { expires, value }
+
+async function loadSackoRosters(creds, current) {
+  const rosters = new Map();
+  await Promise.all(
+    SACKO_WEEKS.map(async (w) => {
+      const key = `${creds.leagueId}:${creds.season}:${w}:${current}`;
+      const hit = sackoMemo.get(key);
+      if (w !== current && hit && hit.expires > Date.now()) return rosters.set(w, hit.value);
+      try {
+        const value = await fetchLeague({ ...creds, views: ["mRoster"], scoringPeriodId: w });
+        rosters.set(w, value);
+        if (w !== current) sackoMemo.set(key, { expires: Date.now() + FUTURE_CACHE_SECONDS * 1000, value });
+      } catch {
+        /* missing week: the view falls back to projections */
+      }
+    })
+  );
+  return rosters;
+}
+
 async function load(env) {
   const creds = {
     leagueId: env.LEAGUE_ID || DEFAULT_LEAGUE_ID,
@@ -73,6 +100,16 @@ async function load(env) {
   };
   const raw = await fetchLeague(creds);
   const week = currentWeekOf(raw);
+
+  if (phaseFor(raw.scoringPeriodId ?? week, env.PHASE) === "sacko") {
+    const [nflRaw, rosters] = await Promise.all([
+      fetchNflGames({ week: raw.scoringPeriodId, season: creds.season }).catch(() => null),
+      loadSackoRosters(creds, raw.scoringPeriodId),
+    ]);
+    const data = assembleSacko({ raw, nflRaw, rosters });
+    data.fetchedAt = new Date().toISOString();
+    return { body: JSON.stringify(data), ttl: data.gameActive ? LIVE_CACHE_SECONDS : IDLE_CACHE_SECONDS };
+  }
 
   // Everything beyond the main league data is optional: a failure here never
   // breaks the scoreboard itself.

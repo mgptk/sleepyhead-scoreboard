@@ -1,12 +1,14 @@
 // Local preview server: node scripts/dev.mjs
 //   With ESPN_S2 and ESPN_SWID set, it loads the real league from ESPN.
 //   Otherwise (or with SAMPLE=1) it serves made-up sample data, labeled as such.
+//   SAMPLE_PHASE=sacko shows the Sacko view; SAMPLE_IDLE=1 has no live games.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { onRequestGet } from "../functions/api/scoreboard.js";
 import { assembleScoreboard } from "../lib/espn.js";
+import { assembleSacko } from "../lib/sacko.js";
 
 const root = fileURLToPath(new URL("../public/", import.meta.url));
 const port = Number(process.env.PORT) || 8788;
@@ -23,6 +25,16 @@ createServer(async (req, res) => {
       // SAMPLE_IDLE=1: no game in progress (in-progress sample games count as finished).
       if (process.env.SAMPLE_IDLE === "1") {
         for (const ev of nflRaw.events) if (ev.competitions[0].status.type.state === "in") ev.competitions[0].status.type.state = "post";
+      }
+      // SAMPLE_PHASE=sacko: the Sacko view, as if it were week 16.
+      if (process.env.SAMPLE_PHASE === "sacko") {
+        raw.scoringPeriodId = 16;
+        raw.status.currentMatchupPeriod = 16;
+        const rosters = new Map();
+        for (const w of [15, 16, 17]) rosters.set(w, await fixture(`sample-roster-${w}.json`));
+        const data = { ...assembleSacko({ raw, nflRaw, rosters }), fetchedAt: new Date().toISOString(), sample: true };
+        res.writeHead(200, { "Content-Type": "application/json" });
+        return res.end(JSON.stringify(data));
       }
       const futureRosters = new Map([[14, await fixture("sample-roster-14.json")]]);
       const data = { ...assembleScoreboard({ raw, rosterRaw: raw, nflRaw, futureRosters }), fetchedAt: new Date().toISOString(), sample: true };
