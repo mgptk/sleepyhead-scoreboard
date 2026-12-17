@@ -265,7 +265,7 @@ export function formatOdds(p, exact, status = null) {
 // ---- Sacko odds ---------------------------------------------------------------
 //
 // Input (built by assembleSacko in lib/sacko.js):
-//   { count, teams: [{ id, seed }],
+//   { count, teams: [{ id, seed, base }],   (base: starting adjustment, e.g. -20)
 //     weeks: [{ week, decided, teams: [{ id, mean, sd }] }] }
 // The weeks are the Sacko's first stage (15 and 16). Each iteration draws every
 // team's score for each week (decided weeks: their final scores) and adds them
@@ -294,12 +294,13 @@ export function simulateSacko(input, { iterations = 10000, seed = 20262 } = {}) 
   const hits = new Float64Array(n);
   const order = Array.from({ length: n }, (_, i) => i);
   const seedOf = teams.map((t) => t.seed);
+  const baseOf = teams.map((t) => t.base || 0);
   // "a ranks below b": lower total; on an exact tie, the worse (higher) seed.
   const lower = (a, b) => total[a] < total[b] || (total[a] === total[b] && seedOf[a] > seedOf[b]);
 
   for (let it = 0; it < runs; it++) {
     for (let i = 0; i < n; i++) {
-      let sum = 0;
+      let sum = baseOf[i];
       for (const w of weeks) {
         const s = w.mean[i] + w.sd[i] * gauss();
         sum += s > 0 ? s : 0;

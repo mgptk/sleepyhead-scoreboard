@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { phaseFor, rosterWeekScores, sackoTeamIds, assembleSacko, rosterAsSchedule } from "../lib/sacko.js";
-import { assembleScoreboard } from "../lib/espn.js";
+import { assembleScoreboard, buildUpcomingPlayers, buildActivePlayers } from "../lib/espn.js";
 import { simulateSacko, formatOdds } from "../public/playoff.js";
 
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
@@ -12,7 +12,7 @@ function sackoSample(week = 16) {
   raw.scoringPeriodId = week;
   raw.status.currentMatchupPeriod = week;
   const rosters = new Map([15, 16, 17].map((w) => [w, fixture(`sample-roster-${w}.json`)]));
-  return assembleSacko({ raw, nflRaw: fixture("sample-nfl.json"), rosters, records: [], sackoTeams: [] });
+  return assembleSacko({ raw, nflRaw: fixture("sample-nfl.json"), rosters, records: [], sackoTeams: [], adjustments: {} });
 }
 
 test("phase: Splooge Fest before week 15, the Sacko from week 15", () => {
@@ -148,4 +148,55 @@ test("Sacko totals: week 15 counts its own projection plus week 16's; week 17 is
   // Week 17: both weeks final, so the total and projection are equal.
   const wk17 = sackoSample(17);
   for (const t of wk17.teams) assert.equal(t.totalProjected, t.totalPoints);
+});
+
+test("players whose game hasn't started show 0 points, not an older game's", () => {
+  // As on the live site before Thursday's kickoff: no week 15 points yet, but
+  // the mRoster entry's appliedStatTotal holds an older game's 12.59.
+  const roster = { teams: [{ id: 1, roster: { entries: [{
+    lineupSlotId: 2,
+    playerPoolEntry: { appliedStatTotal: 12.59, player: { id: 9, fullName: "Omarion Hampton", proTeamId: 24, defaultPositionId: 2, stats: [
+      { statSourceId: 1, statSplitTypeId: 1, scoringPeriodId: 15, appliedTotal: 11.16 },
+      { statSourceId: 0, statSplitTypeId: 1, scoringPeriodId: 14, appliedTotal: 12.59 },
+    ] } },
+  }] } }] };
+  const teams = [{ id: 1, name: "Emeka", abbrev: "E" }];
+  const sched = rosterAsSchedule(roster, 15, new Set([1]));
+  const next = { kickoff: "2026-12-18T01:15:00.000Z", teams: new Set(["24"]) };
+  const up = buildUpcomingPlayers(sched, teams, next, 15, 15);
+  assert.deepEqual(up.map((p) => [p.name, p.points, p.projected]), [["Omarion Hampton", 0, 11.16]]);
+  // Once the game is on, this week's stat is used; an older total never is.
+  const live = buildActivePlayers(sched, teams, new Map([["24", "in"]]), 15, 15, new Map([["24", 0.9]]));
+  assert.equal(live[0].points, 0);
+  // Even straight from schedule-shaped data, Upcoming players have 0 points.
+  const raw = { schedule: [{ matchupPeriodId: 15, home: { teamId: 1, rosterForCurrentScoringPeriod: { entries: roster.teams[0].roster.entries } } }] };
+  assert.equal(buildUpcomingPlayers(raw, teams, next, 15, 15)[0].points, 0);
+});
+
+test("a starting adjustment counts toward Total, Proj and Sacko %", () => {
+  const plain = sackoSample(16);
+  const raw = fixture("sample-league.json");
+  raw.scoringPeriodId = 16;
+  raw.status.currentMatchupPeriod = 16;
+  const rosters = new Map([15, 16, 17].map((w) => [w, fixture(`sample-roster-${w}.json`)]));
+  // Give the safest sample team a -20 start.
+  const safest = [...plain.teams].sort((a, b) => b.totalProjected - a.totalProjected)[0];
+  const adj = assembleSacko({ raw, nflRaw: fixture("sample-nfl.json"), rosters, records: [], sackoTeams: [], adjustments: { [safest.name]: -20 } });
+  const before = plain.teams.find((t) => t.id === safest.id);
+  const after = adj.teams.find((t) => t.id === safest.id);
+  assert.ok(Math.abs(after.totalPoints - (before.totalPoints - 20)) < 0.01);
+  assert.ok(Math.abs(after.totalProjected - (before.totalProjected - 20)) < 0.01);
+  assert.equal(adj.sacko.teams.find((t) => t.id === safest.id).base, -20);
+  const p0 = simulateSacko(plain.sacko).odds.get(safest.id);
+  const p1 = simulateSacko(adj.sacko).odds.get(safest.id);
+  assert.ok(p1 >= p0);
+  // Week 17 (exact): a -20 start is counted in the final 15+16 totals.
+  const input = { count: 1, teams: [{ id: 1, seed: 1, base: -20 }, { id: 2, seed: 2, base: 0 }], weeks: [{ week: 15, decided: true, teams: [{ id: 1, mean: 110, sd: 0 }, { id: 2, mean: 100, sd: 0 }] }] };
+  assert.deepEqual([...simulateSacko(input).odds], [[1, 1], [2, 0]]); // 90 vs 100
+});
+
+test("Benja'maar Netanyahu starts the Sacko at -20", async () => {
+  const { SACKO_ADJUSTMENTS, SACKO_TEAMS } = await import("../lib/records.js");
+  assert.equal(SACKO_ADJUSTMENTS["Benja'maar Netanyahu"], -20);
+  assert.ok(SACKO_TEAMS.includes("Benja'maar Netanyahu"));
 });
