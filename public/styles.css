@@ -16,6 +16,7 @@
   --seg-active: #ffffff;
   --cols: 18px minmax(0, 1fr) 44px 44px 58px 46px;
   --pcols: minmax(0, 1fr) 68px 58px 68px;
+  --scols: 18px minmax(0, 1fr) 54px 58px 50px;
   --gap: 8px;
   --pad: 10px;
   color-scheme: light;
@@ -168,6 +169,7 @@ button { font: inherit; color: inherit; }
   color: var(--muted);
 }
 .players-btn {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -273,6 +275,10 @@ button { font: inherit; color: inherit; }
 }
 .rows .row:last-child { border-bottom: 0; }
 
+/* Sacko view: no W-L column. */
+.board.phase-sacko:not(.players) .row { grid-template-columns: var(--scols); }
+.board.phase-sacko .c-rec { display: none; }
+
 /* Active players table: fixed-height rows that scroll when there are many. */
 .board.players .row { grid-template-columns: var(--pcols); }
 .board.players .rows .row { flex: 0 0 44px; }
@@ -344,7 +350,7 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 359px) {
-  :root { --cols: 16px minmax(0, 1fr) 40px 38px 52px 42px; --pcols: minmax(0, 1fr) 62px 50px 60px; --gap: 6px; --pad: 8px; }
+  :root { --cols: 16px minmax(0, 1fr) 40px 38px 52px 42px; --pcols: minmax(0, 1fr) 62px 50px 60px; --scols: 16px minmax(0, 1fr) 50px 52px 44px; --gap: 6px; --pad: 8px; }
   .players-btn { padding: 0 10px; }
   .name { font-size: 13px; }
   .rows .c-pts { font-size: 15px; }
@@ -354,13 +360,13 @@ button { font: inherit; color: inherit; }
 }
 
 @media (min-width: 420px) {
-  :root { --cols: 22px minmax(0, 1fr) 52px 50px 62px 52px; --gap: 10px; }
+  :root { --cols: 22px minmax(0, 1fr) 52px 50px 62px 52px; --scols: 22px minmax(0, 1fr) 62px 62px 54px; --gap: 10px; }
   .logo { display: block; }
   .logo.fallback { display: grid; }
 }
 
 @media (min-width: 560px) {
-  :root { --cols: 28px minmax(0, 1fr) 78px 64px 72px 64px; --pcols: minmax(0, 1fr) 90px 72px 80px; --gap: 10px; --pad: 16px; }
+  :root { --cols: 28px minmax(0, 1fr) 78px 64px 72px 64px; --pcols: minmax(0, 1fr) 90px 72px 80px; --scols: 28px minmax(0, 1fr) 88px 72px 64px; --gap: 10px; --pad: 16px; }
   .board { margin: 8px; border-radius: 10px; }
   .name { font-size: 15px; }
   .rows .c-pts { font-size: 18px; }

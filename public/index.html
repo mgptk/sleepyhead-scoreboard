@@ -14,7 +14,7 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <h1 id="league-name">Splooge <span class="word-slot" id="title-word"><span class="word">Week</span></span></h1>
+      <h1 id="league-name"><span id="title-prefix">Splooge</span> <span class="word-slot" id="title-word"><span class="word">Week</span></span></h1>
       <p id="subtitle" class="subtitle">Loading…</p>
     </header>
 
@@ -32,9 +32,9 @@
       <div class="row head teams-head" role="row">
         <span class="c-idx" aria-label="Row">#</span>
         <span class="c-team">Team</span>
-        <button class="c-std sort" data-key="playoff" type="button" aria-label="Playoff chance">POFF %</button>
+        <button class="c-std sort" data-key="playoff" type="button" id="odds-label" aria-label="Playoff chance">POFF %</button>
         <button class="c-rec sort" data-key="record" type="button" aria-label="Record"><span class="lbl-short">W-L</span><span class="lbl-long">Record</span></button>
-        <button class="c-pts sort" data-key="points" type="button" aria-label="Points"><span class="lbl-short">Pts</span><span class="lbl-long">Points</span></button>
+        <button class="c-pts sort" data-key="points" type="button" id="pts-label" aria-label="Points"><span class="lbl-short">Pts</span><span class="lbl-long">Points</span></button>
         <button class="c-proj sort" data-key="projected" type="button">Proj</button>
       </div>
       <div class="row head players-head" role="row" hidden>

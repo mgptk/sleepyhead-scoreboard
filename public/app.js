@@ -1,4 +1,4 @@
-import { simulatePlayoffs, clinchStatus, formatOdds } from "./playoff.js";
+import { simulatePlayoffs, simulateSacko, clinchStatus, formatOdds } from "./playoff.js";
 
 const API_URL = "/api/scoreboard";
 
@@ -21,8 +21,14 @@ const SCREEN_SORT = {
   upcoming: { key: "projected", dir: "desc" },
 };
 
+// The Sacko view (weeks 15+) shows only the teams that missed the playoffs,
+// with Sacko % in place of POFF % and no W-L column.
+function isSacko() {
+  return Boolean(state.data && state.data.phase === "sacko");
+}
+
 function resetTeamSort() {
-  const d = SCREEN_SORT[state.mode];
+  const d = isSacko() && state.mode === "current" ? { key: "playoff", dir: "desc" } : SCREEN_SORT[state.mode];
   state.sortKey = d.key;
   state.sortDir = d.dir;
   renderSortHeaders();
@@ -77,6 +83,14 @@ function playoffChance(t) {
 
 // Re-runs the playoff simulation only when its inputs changed.
 function updateOdds() {
+  if (isSacko()) {
+    const input = state.data.sacko;
+    const key = input ? JSON.stringify(input) : null;
+    if (key === state.oddsKey) return;
+    state.odds = input ? { ...simulateSacko(input), status: new Map() } : null;
+    state.oddsKey = key;
+    return;
+  }
   const input = state.data && state.data.playoff;
   if (!input) {
     state.odds = null;
@@ -93,8 +107,9 @@ function updateOdds() {
 
 // Points and projection for the selected mode: this week's, or in "total"
 // mode the Splooge fest totals (weeks 12–14).
+// In the Sacko view (no toggle) these are always the week 15+16 totals.
 function scores(t) {
-  if (state.mode === "total") return { points: t.totalPoints, projected: t.totalProjected };
+  if (state.mode === "total" || isSacko()) return { points: t.totalPoints, projected: t.totalProjected };
   return { points: t.points, projected: t.projected };
 }
 
@@ -349,6 +364,20 @@ function renderSortHeaders() {
 function renderHeader() {
   const d = state.data;
   if (!d) return;
+  // Phase: Splooge Fest (regular season) or the Sacko.
+  const sacko = isSacko();
+  $("title-prefix").textContent = sacko ? "Sacko" : "Splooge";
+  document.title = sacko ? "Sacko Week" : "Splooge Week";
+  const oddsLabel = $("odds-label");
+  oddsLabel.textContent = sacko ? "SACKO %" : "POFF %";
+  oddsLabel.setAttribute("aria-label", sacko ? "Chance of the Sacko Bowl" : "Playoff chance");
+  boardEl.classList.toggle("phase-sacko", sacko);
+  // Sacko view: no Current/Total toggle; the points column is the 15+16 total.
+  document.querySelector(".segmented").hidden = sacko;
+  const ptsLabel = $("pts-label");
+  ptsLabel.querySelector(".lbl-short").textContent = sacko ? "Total" : "Pts";
+  ptsLabel.querySelector(".lbl-long").textContent = sacko ? "Total" : "Points";
+  ptsLabel.setAttribute("aria-label", sacko ? "Total points, weeks 15 and 16" : "Points");
   // Players button: "Active Players" with a live dot during games, else "Upcoming".
   const upcoming = playersMode() === "upcoming";
   $("players-label").textContent = upcoming ? "Upcoming" : "Active Players";
@@ -401,6 +430,11 @@ async function load() {
       throw new Error((body && body.error) || `Could not load scores (${res.status}).`);
     }
     state.data = body;
+    // Switching between the Splooge Fest and Sacko views: use the new view's default sort.
+    if (state.phaseShown !== (body.phase || "splooge")) {
+      state.phaseShown = body.phase || "splooge";
+      resetTeamSort();
+    }
     updateOdds();
     showBanner(null);
     renderHeader();

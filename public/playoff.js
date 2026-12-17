@@ -261,3 +261,56 @@ export function formatOdds(p, exact, status = null) {
   if (p < 0.005) return "<1%";
   return `${Math.min(99, Math.max(1, Math.round(p * 100)))}%`;
 }
+
+// ---- Sacko odds ---------------------------------------------------------------
+//
+// Input (built by assembleSacko in lib/sacko.js):
+//   { count, teams: [{ id, seed }],
+//     weeks: [{ week, decided, teams: [{ id, mean, sd }] }] }
+// The weeks are the Sacko's first stage (15 and 16). Each iteration draws every
+// team's score for each week (decided weeks: their final scores) and adds them
+// up; the `count` lowest totals go to the Sacko Bowl. Returns a Map of team id
+// → chance of going to the Sacko Bowl, and whether it's exact (both weeks
+// final).
+export function simulateSacko(input, { iterations = 10000, seed = 20262 } = {}) {
+  const teams = input.teams;
+  const n = teams.length;
+  const index = new Map(teams.map((t, i) => [t.id, i]));
+  const weeks = input.weeks.map((w) => {
+    const mean = new Float64Array(n);
+    const sd = new Float64Array(n);
+    for (const t of w.teams) {
+      const i = index.get(t.id);
+      if (i == null) continue;
+      mean[i] = t.mean;
+      sd[i] = w.decided ? 0 : t.sd;
+    }
+    return { mean, sd };
+  });
+  const exact = input.weeks.every((w) => w.decided);
+  const runs = exact ? 1 : iterations;
+  const gauss = normal(rng(seed));
+  const total = new Float64Array(n);
+  const hits = new Float64Array(n);
+  const order = Array.from({ length: n }, (_, i) => i);
+  const seedOf = teams.map((t) => t.seed);
+  // "a ranks below b": lower total; on an exact tie, the worse (higher) seed.
+  const lower = (a, b) => total[a] < total[b] || (total[a] === total[b] && seedOf[a] > seedOf[b]);
+
+  for (let it = 0; it < runs; it++) {
+    for (let i = 0; i < n; i++) {
+      let sum = 0;
+      for (const w of weeks) {
+        const s = w.mean[i] + w.sd[i] * gauss();
+        sum += s > 0 ? s : 0;
+      }
+      total[i] = sum;
+    }
+    insertionSort(order, lower);
+    for (let r = 0; r < input.count && r < n; r++) hits[order[r]]++;
+  }
+
+  const odds = new Map();
+  teams.forEach((t, i) => odds.set(t.id, hits[i] / runs));
+  return { odds, exact };
+}

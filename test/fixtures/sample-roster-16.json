@@ -1,0 +1,4153 @@
+{
+  "_note": "Made-up sample week 16 rosters (view=mRoster) in the shape of ESPN responses.",
+  "scoringPeriodId": 16,
+  "teams": [
+    {
+      "id": 1,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1000,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1000,
+                "fullName": "Andre Holloway",
+                "proTeamId": 24,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.09
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.12
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1001,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1001,
+                "fullName": "Darius Ivers",
+                "proTeamId": 18,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 13.69
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.05
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1002,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1002,
+                "fullName": "Evan Holloway",
+                "proTeamId": 12,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 18.7
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.22
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1003,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1003,
+                "fullName": "Tyler Greer",
+                "proTeamId": 15,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.84
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.45
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1004,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1004,
+                "fullName": "Jalen Kowalski",
+                "proTeamId": 30,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.2
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.06
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1005,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1005,
+                "fullName": "Trey Lowery",
+                "proTeamId": 30,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.85
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.88
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1006,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1006,
+                "fullName": "Evan Lindqvist",
+                "proTeamId": 5,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.24
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1007,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1007,
+                "fullName": "Sample D/ST 1007",
+                "proTeamId": 10,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.99
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.46
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1008,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1008,
+                "fullName": "Cole Kimbrough",
+                "proTeamId": 2,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.97
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1009,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1009,
+                "fullName": "Dante Sutton",
+                "proTeamId": 7,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.2
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.93
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1010,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1010,
+                "fullName": "Caleb Lindqvist",
+                "proTeamId": 22,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 18.77
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 13.45
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1011,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1011,
+                "fullName": "Devon Sutton",
+                "proTeamId": 10,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.71
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.82
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1012,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1012,
+                "fullName": "Mason Kowalski",
+                "proTeamId": 20,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.85
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.26
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1013,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1013,
+                "fullName": "Owen Kimbrough",
+                "proTeamId": 21,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.24
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.35
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1014,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1014,
+                "fullName": "Dante Greer",
+                "proTeamId": 33,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 18.93
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.01
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1015,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1015,
+                "fullName": "Andre Delacroix",
+                "proTeamId": 12,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.99
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.91
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1016,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1016,
+                "fullName": "Darius Kimbrough",
+                "proTeamId": 4,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.57
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.16
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1017,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1017,
+                "fullName": "Rashad Castillo",
+                "proTeamId": 3,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.03
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1018,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1018,
+                "fullName": "Sample D/ST 1018",
+                "proTeamId": 21,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.23
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.62
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1019,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1019,
+                "fullName": "Trey Brennan",
+                "proTeamId": 30,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.17
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.99
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1020,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1020,
+                "fullName": "Grant Lowery",
+                "proTeamId": 25,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.45
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.24
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1021,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1021,
+                "fullName": "Chris Okafor",
+                "proTeamId": 1,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.07
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1022,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1022,
+                "fullName": "Cole Mayfield",
+                "proTeamId": 23,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.85
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.08
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1023,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1023,
+                "fullName": "Chris Abernathy",
+                "proTeamId": 29,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.94
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.25
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1024,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1024,
+                "fullName": "Marcus Lowery",
+                "proTeamId": 21,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.33
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.91
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1025,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1025,
+                "fullName": "Hunter Castillo",
+                "proTeamId": 33,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.95
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.99
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1026,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1026,
+                "fullName": "Andre Holloway",
+                "proTeamId": 7,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.49
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.35
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1027,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1027,
+                "fullName": "Darius Hastings",
+                "proTeamId": 23,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.72
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.19
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1028,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1028,
+                "fullName": "Jalen Lowery",
+                "proTeamId": 5,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.86
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.88
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1029,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1029,
+                "fullName": "Sample D/ST 1029",
+                "proTeamId": 2,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.73
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.46
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1030,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1030,
+                "fullName": "Jordan Merritt",
+                "proTeamId": 25,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.96
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1031,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1031,
+                "fullName": "Cole Kimbrough",
+                "proTeamId": 13,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.96
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.35
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1032,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1032,
+                "fullName": "Grant Delacroix",
+                "proTeamId": 12,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.27
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.6
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1033,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1033,
+                "fullName": "Mason Hastings",
+                "proTeamId": 14,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.14
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.59
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1034,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1034,
+                "fullName": "Jordan Merritt",
+                "proTeamId": 21,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.22
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.16
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1035,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1035,
+                "fullName": "Devon Fontaine",
+                "proTeamId": 5,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 13.11
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.56
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1036,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1036,
+                "fullName": "Darius Lowery",
+                "proTeamId": 16,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.77
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 13.55
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1037,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1037,
+                "fullName": "Devon Greer",
+                "proTeamId": 17,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.06
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.21
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1038,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1038,
+                "fullName": "Darius Abernathy",
+                "proTeamId": 25,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.07
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.39
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1039,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1039,
+                "fullName": "Dante Holloway",
+                "proTeamId": 24,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.26
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.95
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1040,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1040,
+                "fullName": "Sample D/ST 1040",
+                "proTeamId": 22,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.11
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.89
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1041,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1041,
+                "fullName": "Darius Jett",
+                "proTeamId": 30,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.47
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.64
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1042,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1042,
+                "fullName": "Jordan Whitfield",
+                "proTeamId": 25,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.41
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1043,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1043,
+                "fullName": "Grant Whitfield",
+                "proTeamId": 5,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.08
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.82
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1044,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1044,
+                "fullName": "Tyler Whitfield",
+                "proTeamId": 20,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.97
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.72
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1045,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1045,
+                "fullName": "Jalen Holloway",
+                "proTeamId": 22,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.05
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.71
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1046,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1046,
+                "fullName": "Jordan Sutton",
+                "proTeamId": 22,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 18.9
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.73
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1047,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1047,
+                "fullName": "Rashad Okafor",
+                "proTeamId": 8,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.84
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.84
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1048,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1048,
+                "fullName": "Devon Lowery",
+                "proTeamId": 17,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.23
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.06
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1049,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1049,
+                "fullName": "Brandon Castillo",
+                "proTeamId": 3,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.72
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.95
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1050,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1050,
+                "fullName": "Trey Mayfield",
+                "proTeamId": 34,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.68
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.72
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1051,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1051,
+                "fullName": "Sample D/ST 1051",
+                "proTeamId": 11,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.82
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.21
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1052,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1052,
+                "fullName": "Rashad Okafor",
+                "proTeamId": 8,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 13.79
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.25
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1053,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1053,
+                "fullName": "Darius Sutton",
+                "proTeamId": 28,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.04
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.06
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1054,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1054,
+                "fullName": "Isaiah Delacroix",
+                "proTeamId": 12,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.76
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.89
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1055,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1055,
+                "fullName": "Owen Delacroix",
+                "proTeamId": 24,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.02
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1056,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1056,
+                "fullName": "Cole Kimbrough",
+                "proTeamId": 28,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.46
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.29
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1057,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1057,
+                "fullName": "Owen Merritt",
+                "proTeamId": 34,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.15
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.91
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1058,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1058,
+                "fullName": "Mason Kimbrough",
+                "proTeamId": 23,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.01
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.82
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1059,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1059,
+                "fullName": "Darius Holloway",
+                "proTeamId": 8,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.62
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.02
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1060,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1060,
+                "fullName": "Hunter Jett",
+                "proTeamId": 21,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.13
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.6
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1061,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1061,
+                "fullName": "Rashad Kimbrough",
+                "proTeamId": 19,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.5
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.89
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1062,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1062,
+                "fullName": "Sample D/ST 1062",
+                "proTeamId": 22,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.59
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.45
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1063,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1063,
+                "fullName": "Devon Delacroix",
+                "proTeamId": 8,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.9
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.27
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1064,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1064,
+                "fullName": "Mason Greer",
+                "proTeamId": 29,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.19
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.96
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1065,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1065,
+                "fullName": "Hunter Whitfield",
+                "proTeamId": 5,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.55
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.57
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1066,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1066,
+                "fullName": "Isaiah Kimbrough",
+                "proTeamId": 6,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.01
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.62
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1067,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1067,
+                "fullName": "Isaiah Castillo",
+                "proTeamId": 4,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.83
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.85
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1068,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1068,
+                "fullName": "Evan Delacroix",
+                "proTeamId": 25,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.69
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.26
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1069,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1069,
+                "fullName": "Cole Merritt",
+                "proTeamId": 18,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.16
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.85
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1070,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1070,
+                "fullName": "Cole Hastings",
+                "proTeamId": 20,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.92
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.06
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1071,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1071,
+                "fullName": "Brandon Holloway",
+                "proTeamId": 19,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.52
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.12
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1072,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1072,
+                "fullName": "Brandon Fontaine",
+                "proTeamId": 27,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.55
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.48
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1073,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1073,
+                "fullName": "Sample D/ST 1073",
+                "proTeamId": 2,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.55
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.38
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1074,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1074,
+                "fullName": "Darius Greer",
+                "proTeamId": 26,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.09
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.86
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1075,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1075,
+                "fullName": "Dante Jett",
+                "proTeamId": 14,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.64
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.75
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1076,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1076,
+                "fullName": "Cole Lowery",
+                "proTeamId": 28,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.49
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.65
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1077,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1077,
+                "fullName": "Devon Brennan",
+                "proTeamId": 33,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.46
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.02
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1078,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1078,
+                "fullName": "Tyler Pruitt",
+                "proTeamId": 33,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.95
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.17
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1079,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1079,
+                "fullName": "Andre Castillo",
+                "proTeamId": 1,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.62
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.76
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1080,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1080,
+                "fullName": "Jalen Lindqvist",
+                "proTeamId": 16,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 16.44
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.73
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1081,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1081,
+                "fullName": "Marcus Okafor",
+                "proTeamId": 21,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.99
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.08
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1082,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1082,
+                "fullName": "Cole Kowalski",
+                "proTeamId": 23,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.15
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.17
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1083,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1083,
+                "fullName": "Jordan Ivers",
+                "proTeamId": 33,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.53
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.89
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1084,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1084,
+                "fullName": "Sample D/ST 1084",
+                "proTeamId": 26,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.18
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.75
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1085,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1085,
+                "fullName": "Cole Fontaine",
+                "proTeamId": 14,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 18.04
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.29
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1086,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1086,
+                "fullName": "Owen Brennan",
+                "proTeamId": 3,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 13.15
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.12
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1087,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1087,
+                "fullName": "Mason Holloway",
+                "proTeamId": 21,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.73
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.92
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1088,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1088,
+                "fullName": "Marcus Jett",
+                "proTeamId": 28,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.18
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.47
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1089,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1089,
+                "fullName": "Mason Sutton",
+                "proTeamId": 30,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.14
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1090,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1090,
+                "fullName": "Jordan Holloway",
+                "proTeamId": 21,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.61
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.6
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1091,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1091,
+                "fullName": "Devon Ivers",
+                "proTeamId": 25,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.02
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.41
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1092,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1092,
+                "fullName": "Evan Lindqvist",
+                "proTeamId": 15,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.08
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.56
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1093,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1093,
+                "fullName": "Grant Kimbrough",
+                "proTeamId": 22,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.73
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1094,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1094,
+                "fullName": "Evan Jett",
+                "proTeamId": 25,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.87
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.51
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1095,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1095,
+                "fullName": "Sample D/ST 1095",
+                "proTeamId": 10,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.24
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.07
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1096,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1096,
+                "fullName": "Grant Castillo",
+                "proTeamId": 28,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.24
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.32
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1097,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1097,
+                "fullName": "Owen Ivers",
+                "proTeamId": 27,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 18.68
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.52
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1098,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1098,
+                "fullName": "Devon Whitfield",
+                "proTeamId": 19,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.86
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.05
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1099,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1099,
+                "fullName": "Grant Kimbrough",
+                "proTeamId": 27,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.59
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 2.38
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1100,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1100,
+                "fullName": "Owen Abernathy",
+                "proTeamId": 18,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.26
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 1.9
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1101,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1101,
+                "fullName": "Caleb Mayfield",
+                "proTeamId": 8,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 14.96
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.57
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1102,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1102,
+                "fullName": "Andre Pruitt",
+                "proTeamId": 20,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.05
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.59
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1103,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1103,
+                "fullName": "Trey Lindqvist",
+                "proTeamId": 20,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.04
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.11
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1104,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1104,
+                "fullName": "Trey Castillo",
+                "proTeamId": 7,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 15.16
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.77
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1105,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1105,
+                "fullName": "Brandon Kimbrough",
+                "proTeamId": 21,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.76
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.44
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1106,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1106,
+                "fullName": "Sample D/ST 1106",
+                "proTeamId": 13,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.97
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.58
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1107,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1107,
+                "fullName": "Tyler Mayfield",
+                "proTeamId": 13,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.35
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.55
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1108,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1108,
+                "fullName": "Rashad Mayfield",
+                "proTeamId": 4,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.51
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.84
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1109,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1109,
+                "fullName": "Mason Brennan",
+                "proTeamId": 7,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.18
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.58
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "roster": {
+        "entries": [
+          {
+            "playerId": 1110,
+            "lineupSlotId": 0,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1110,
+                "fullName": "Brandon Delacroix",
+                "proTeamId": 25,
+                "defaultPositionId": 1,
+                "eligibleSlots": [
+                  0,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.18
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.04
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1111,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1111,
+                "fullName": "Grant Greer",
+                "proTeamId": 4,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.47
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 6.1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1112,
+            "lineupSlotId": 2,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1112,
+                "fullName": "Grant Delacroix",
+                "proTeamId": 33,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.58
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 11.3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1113,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1113,
+                "fullName": "Marcus Brennan",
+                "proTeamId": 10,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 10.17
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.08
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1114,
+            "lineupSlotId": 4,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1114,
+                "fullName": "Cole Kowalski",
+                "proTeamId": 8,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.2
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 4.48
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1115,
+            "lineupSlotId": 6,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1115,
+                "fullName": "Devon Jett",
+                "proTeamId": 22,
+                "defaultPositionId": 4,
+                "eligibleSlots": [
+                  6,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.04
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.51
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1116,
+            "lineupSlotId": 23,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1116,
+                "fullName": "Mason Whitfield",
+                "proTeamId": 24,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.38
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 0.87
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1117,
+            "lineupSlotId": 16,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1117,
+                "fullName": "Sample D/ST 1117",
+                "proTeamId": 23,
+                "defaultPositionId": 16,
+                "eligibleSlots": [
+                  16,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 7.4
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 3.22
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1118,
+            "lineupSlotId": 17,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1118,
+                "fullName": "Cole Merritt",
+                "proTeamId": 28,
+                "defaultPositionId": 5,
+                "eligibleSlots": [
+                  17,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 17.1
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 9.58
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1119,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1119,
+                "fullName": "Chris Fontaine",
+                "proTeamId": 19,
+                "defaultPositionId": 2,
+                "eligibleSlots": [
+                  2,
+                  3,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.54
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 5.52
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "playerId": 1120,
+            "lineupSlotId": 20,
+            "playerPoolEntry": {
+              "player": {
+                "id": 1120,
+                "fullName": "Grant Greer",
+                "proTeamId": 34,
+                "defaultPositionId": 3,
+                "eligibleSlots": [
+                  4,
+                  3,
+                  5,
+                  23,
+                  7,
+                  20,
+                  21
+                ],
+                "stats": [
+                  {
+                    "statSourceId": 1,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 12.96
+                  },
+                  {
+                    "statSourceId": 0,
+                    "statSplitTypeId": 1,
+                    "scoringPeriodId": 16,
+                    "appliedTotal": 8.91
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
