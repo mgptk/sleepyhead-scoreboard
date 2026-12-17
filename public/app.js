@@ -107,8 +107,9 @@ function updateOdds() {
 
 // Points and projection for the selected mode: this week's, or in "total"
 // mode the Splooge fest totals (weeks 12–14).
+// In the Sacko view (no toggle) these are always the week 15+16 totals.
 function scores(t) {
-  if (state.mode === "total") return { points: t.totalPoints, projected: t.totalProjected };
+  if (state.mode === "total" || isSacko()) return { points: t.totalPoints, projected: t.totalProjected };
   return { points: t.points, projected: t.projected };
 }
 
@@ -371,6 +372,12 @@ function renderHeader() {
   oddsLabel.textContent = sacko ? "SACKO %" : "POFF %";
   oddsLabel.setAttribute("aria-label", sacko ? "Chance of the Sacko Bowl" : "Playoff chance");
   boardEl.classList.toggle("phase-sacko", sacko);
+  // Sacko view: no Current/Total toggle; the points column is the 15+16 total.
+  document.querySelector(".segmented").hidden = sacko;
+  const ptsLabel = $("pts-label");
+  ptsLabel.querySelector(".lbl-short").textContent = sacko ? "Total" : "Pts";
+  ptsLabel.querySelector(".lbl-long").textContent = sacko ? "Total" : "Points";
+  ptsLabel.setAttribute("aria-label", sacko ? "Total points, weeks 15 and 16" : "Points");
   // Players button: "Active Players" with a live dot during games, else "Upcoming".
   const upcoming = playersMode() === "upcoming";
   $("players-label").textContent = upcoming ? "Upcoming" : "Active Players";

@@ -169,6 +169,7 @@ button { font: inherit; color: inherit; }
   color: var(--muted);
 }
 .players-btn {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 7px;

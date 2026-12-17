@@ -12,7 +12,7 @@ function sackoSample(week = 16) {
   raw.scoringPeriodId = week;
   raw.status.currentMatchupPeriod = week;
   const rosters = new Map([15, 16, 17].map((w) => [w, fixture(`sample-roster-${w}.json`)]));
-  return assembleSacko({ raw, nflRaw: fixture("sample-nfl.json"), rosters, records: [] });
+  return assembleSacko({ raw, nflRaw: fixture("sample-nfl.json"), rosters, records: [], sackoTeams: [] });
 }
 
 test("phase: Splooge Fest before week 15, the Sacko from week 15", () => {
@@ -25,9 +25,26 @@ test("phase: Splooge Fest before week 15, the Sacko from week 15", () => {
   assert.equal(phaseFor(16, "other"), "sacko"); // unknown setting ignored
 });
 
-test("Sacko teams: everyone below the top 6", () => {
-  const teams = Array.from({ length: 11 }, (_, i) => ({ id: i + 1, standing: 11 - i }));
-  assert.deepEqual([...sackoTeamIds(teams)].sort((a, b) => a - b), [1, 2, 3, 4, 5]); // standings 7–11
+test("Sacko teams: the listed names, else everyone below the top 6", () => {
+  const teams = Array.from({ length: 11 }, (_, i) => ({ id: i + 1, name: `Team ${i + 1}`, standing: 11 - i }));
+  assert.deepEqual([...sackoTeamIds(teams, [])].sort((a, b) => a - b), [1, 2, 3, 4, 5]); // standings 7–11
+  // Listed names win, matched loosely (case, spaces, apostrophes).
+  assert.deepEqual([...sackoTeamIds(teams, ["team 6", "Team  9", "TEAM 11"])].sort((a, b) => a - b), [6, 9, 11]);
+  assert.deepEqual([...sackoTeamIds(teams, ["Nobody"])].sort((a, b) => a - b), [1, 2, 3, 4, 5]); // none match
+});
+
+test("the configured Sacko teams use current ESPN names", async () => {
+  const { SACKO_TEAMS } = await import("../lib/records.js");
+  assert.equal(SACKO_TEAMS.length, 5);
+  assert.ok(SACKO_TEAMS.includes("Rice-Tee")); // renamed from Pukake Party
+  const sample = sackoSample(16);
+  assert.deepEqual(sample.sackoUnmatched, []);
+  const raw = fixture("sample-league.json");
+  raw.scoringPeriodId = 16;
+  raw.status.currentMatchupPeriod = 16;
+  const named = assembleSacko({ raw, rosters: new Map(), records: [], sackoTeams: ["Fumble Factory", "Pigskin Prophets", "Missing Team"] });
+  assert.deepEqual(named.teams.map((t) => t.name).sort(), ["Fumble Factory", "Pigskin Prophets"]);
+  assert.deepEqual(named.sackoUnmatched, ["Missing Team"]);
 });
 
 test("week scores come from each team's starters", () => {
@@ -58,7 +75,7 @@ test("week scores come from each team's starters", () => {
   assert.equal(rosterAsSchedule(raw, 16, new Set([2])).schedule.length, 0);
 });
 
-test("Sacko view: 5 teams, totals over weeks 15–17, simulation inputs for 15–16", () => {
+test("Sacko view: 5 teams, totals over weeks 15–16, simulation inputs for 15–16", () => {
   const data = sackoSample(16);
   assert.equal(data.phase, "sacko");
   assert.equal(data.week, 16);
@@ -67,9 +84,9 @@ test("Sacko view: 5 teams, totals over weeks 15–17, simulation inputs for 15�
   const wk15 = fixture("sample-roster-15.json");
   const w15 = rosterWeekScores(wk15, 15);
   for (const t of data.teams) {
-    // Total = week 15 final + week 16 so far.
+    // Total = week 15 final + week 16 so far; projected = week 15 final + week 16 projection.
     assert.ok(Math.abs(t.totalPoints - (w15.get(t.id).points + t.points)) < 0.02);
-    assert.ok(t.totalProjected > t.totalPoints);
+    assert.ok(Math.abs(t.totalProjected - (w15.get(t.id).points + t.projected)) < 0.02);
   }
   assert.deepEqual(data.sacko.weeks.map((w) => [w.week, w.decided]), [[15, true], [16, false]]);
   assert.equal(data.sacko.count, 2);
@@ -119,4 +136,16 @@ test("the Splooge Fest view is unchanged before week 15", () => {
   assert.equal(data.phase, "splooge");
   assert.equal(data.teams.length, 11);
   assert.ok(data.playoff);
+});
+
+test("Sacko totals: week 15 counts its own projection plus week 16's; week 17 isn't counted", () => {
+  const wk15 = sackoSample(15);
+  for (const t of wk15.teams) {
+    const w16 = wk15.sacko.weeks[1].teams.find((x) => x.id === t.id).mean;
+    assert.ok(Math.abs(t.totalProjected - (t.projected + w16)) < 0.02);
+    assert.equal(t.totalPoints, t.points);
+  }
+  // Week 17: both weeks final, so the total and projection are equal.
+  const wk17 = sackoSample(17);
+  for (const t of wk17.teams) assert.equal(t.totalProjected, t.totalPoints);
 });
